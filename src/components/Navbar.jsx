@@ -1,0 +1,219 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+
+// Asset imports
+import KriyaLogo from "@/assets/images/kriya-logo.svg";
+import MagnifyBlack from "@/assets/icons/navbar/magnify-black.svg";
+import MagnifyWhite from "@/assets/icons/navbar/magnify-white.svg";
+import ShoppingBag from "@/assets/icons/navbar/shopping-bag.svg";
+import Hamburger from "@/assets/icons/navbar/hamburger.svg";
+import ArrowRight from "@/assets/icons/navbar/arrow-right.svg";
+import MailLogo from "@/assets/icons/navbar/mail.svg";
+import FacebookLogo from "@/assets/icons/navbar/facebook.svg";
+import InstagramLogo from "@/assets/icons/navbar/instagram.svg";
+import WhatsappLogo from "@/assets/icons/navbar/whatsapp.svg";
+import { useState } from "react";
+
+export default function Navbar() {
+  const [mobileShow, setMobileShow] = useState(false);
+
+  return (
+    <div className="w-full relative">
+      {/* Desktop Navbar */}
+      <div className="hidden top-0 left-0 bg-[#1B2E3C] items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
+        <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+
+        <ul className="flex gap-10">
+          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
+            Home
+          </Link>
+          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
+            Collection
+          </Link>
+          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
+            Services
+          </Link>
+          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
+            Contact
+          </Link>
+          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
+            About Us
+          </Link>
+        </ul>
+
+        <div className="flex rounded-[10px] w-[179px] bg-[#C5BEB6] items-center px-2.5 py-1.5">
+          <label
+            htmlFor="navbar-search"
+            className="block w-[18px] h-[19px] shrink-0 mr-2.5"
+          >
+            <Image src={MagnifyBlack} width={18} height={19} alt="search" />
+          </label>
+          <input
+            className="bg-transparent outline-none w-full font-inter text-sm"
+            id="navbar-search"
+            type="text"
+          />
+        </div>
+      </div>
+
+      {/* Mobile Navbar */}
+      <div className="w-full relative flex items-center pl-12 pr-[30px] py-9 bg-[#1B2E3C] justify-between md:pl-[60px] md:pr-[57px] md:py-8 lg:hidden">
+        {/* Sidebar */}
+        <div
+          style={{
+            transform: mobileShow ? "translateX(0)" : "translateX(-100%)",
+          }}
+          className="fixed h-full z-10 overflow-auto transition-transform top-0 left-0 w-full bg-[#1B2E3C] pt-5"
+        >
+          <div className="flex justify-between items-center pl-[38px] pr-[33px] md:px-12">
+            <div className="flex items-center gap-4">
+              <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+              <h2 className="font-poppins text-3xl text-white font-semibold">
+                Kriya
+              </h2>
+            </div>
+
+            <button
+              className="border border-white px-2 py-0.5"
+              onClick={() => setMobileShow(false)}
+            >
+              <h5 className="font-inconsolata text-white text-3xl">X</h5>
+            </button>
+          </div>
+
+          <div className="w-full h-[1px] bg-white mt-2.5" />
+
+          <ul className="pt-10 pb-14 pl-[38px] pr-[33px] md:px-12">
+            <Link href="/" className="flex items-center justify-between">
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Home
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="home" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Collections
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="collection" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Services
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="services" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Contact
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="contact" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                About Us
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="about us" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Register
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="register" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="flex items-center justify-between mt-10 md:mt-16"
+            >
+              <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                Login
+              </p>
+              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                <Image src={ArrowRight} fill={true} alt="login" />
+              </div>
+            </Link>
+          </ul>
+
+          <div className="w-full h-[1px] bg-white" />
+
+          <div className="pt-7 pb-5 pl-[38px] pr-[33px] md:px-12">
+            <p className="font-inter text-sm text-white">
+              Email us : Kriyaid@gmail.com
+            </p>
+            <p className="mt-2.5 font-inter text-sm text-white">
+              Phone us : +221029328
+            </p>
+
+            <ul className="flex items-center mt-6 gap-2.5">
+              <Image src={MailLogo} width={30} height={30} alt="mail" />
+              <Image src={FacebookLogo} width={27} height={27} alt="facebook" />
+              <Image
+                src={InstagramLogo}
+                width={32}
+                height={32}
+                alt="instagram"
+              />
+              <Image src={WhatsappLogo} width={28} height={28} alt="whatsapp" />
+            </ul>
+          </div>
+        </div>
+
+        <button onClick={() => setMobileShow(true)}>
+          <div className="w-6 h-4 relative md:w-9 md:h-6">
+            <Image src={Hamburger} fill={true} alt="menu" />
+          </div>
+        </button>
+
+        <div className="flex items-center gap-1 md:gap-2">
+          <div className="w-[30px] h-[30px] relative md:w-[46px] md:h-[46px]">
+            <Image src={KriyaLogo} fill={true} alt="logo" />
+          </div>
+          <h2 className="font-poppins font-semibold text-2xl text-white md:text-[40px]">
+            Kriya
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-3 md:gap-7">
+          <button className="mt-0.5">
+            <div className="w-6 h-6 relative md:w-9 md:h-9">
+              <Image src={MagnifyWhite} fill={true} alt="search" />
+            </div>
+          </button>
+          <button>
+            <div className="w-6 h-6 relative md:w-9 md:h-9">
+              <Image src={ShoppingBag} fill={true} alt="cart" />
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
