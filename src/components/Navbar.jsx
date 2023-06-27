@@ -10,10 +10,11 @@ import MagnifyWhite from "@/assets/icons/navbar/magnify-white.svg";
 import ShoppingBag from "@/assets/icons/navbar/shopping-bag.svg";
 import Hamburger from "@/assets/icons/navbar/hamburger.svg";
 import ArrowRight from "@/assets/icons/navbar/arrow-right.svg";
-import MailLogo from "@/assets/icons/navbar/mail.svg";
-import FacebookLogo from "@/assets/icons/navbar/facebook.svg";
-import InstagramLogo from "@/assets/icons/navbar/instagram.svg";
-import WhatsappLogo from "@/assets/icons/navbar/whatsapp.svg";
+
+import MailLogo from "@/assets/icons/mail.svg";
+import FacebookLogo from "@/assets/icons/facebook.svg";
+import InstagramLogo from "@/assets/icons/instagram.svg";
+import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 import { useState } from "react";
 
 export default function Navbar() {

@@ -1,6 +1,9 @@
-import Navbar from "@/components/Navbar";
 import "./globals.css";
 import { Inconsolata, Inter, Poppins, Prata } from "next/font/google";
+
+// Component imports
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const prata = Prata({
   subsets: ["latin"],
@@ -11,7 +14,7 @@ const prata = Prata({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400"],
+  weight: ["400", "500"],
 });
 
 const poppins = Poppins({
@@ -39,6 +42,7 @@ export default function RootLayout({ children }) {
       >
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
