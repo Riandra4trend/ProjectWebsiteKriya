@@ -10,26 +10,32 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
+//! Tablet still unresponsive
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#1B2E3C] pt-7 pb-3">
-      <div className="flex px-14 justify-between">
+    <footer className="w-full bg-[#1B2E3C] pt-3 pb-2.5 lg:pb-3 lg:pt-7">
+      <div className="flex px-[30px] justify-between flex-col lg:flex-row lg:px-14">
         <div className="flex gap-7">
-          <div className="flex flex-col pt-[37px]">
-            <div className="w-[108px] h-auto aspect-[108/112] relative">
+          <div className="flex flex-row gap-3.5 items-start lg:pt-[37px] lg:gap-0 lg:flex-col">
+            <div className="w-[54px] h-auto aspect-[108/112] relative lg:w-[108px]">
               <Image src={KriyaLogo} fill={true} alt="logo" />
             </div>
-            <h5 className="mt-1 font-prata text-xl text-white ml-7">Kriya</h5>
 
-            <p className="font-inter text-sm mt-[52px] text-[#D9D9D9]">
-              Email us: Kriyaid@gmail.com
-            </p>
-            <p className="font-inter text-sm mt-2.5 text-[#D9D9D9]">
-              Phone us: +221029328
-            </p>
+            <div>
+              <h5 className="mt-1 font-prata text-xl text-white lg:ml-7">
+                Kriya
+              </h5>
+
+              <p className="font-inter mt-2 text-sm text-[#D9D9D9] lg:mt-[52px]">
+                Email us: Kriyaid@gmail.com
+              </p>
+              <p className="font-inter text-sm mt-2.5 text-[#D9D9D9]">
+                Phone us: +221029328
+              </p>
+            </div>
           </div>
 
-          <div>
+          <div className="hidden lg:block">
             <h5 className="font-inter font-medium text-xl text-white">
               Subscribe
             </h5>
@@ -58,7 +64,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex gap-[55px]">
+        <div className="flex gap-7 flex-col mt-7 lg:flex-row lg:mt-0 lg:gap-[55px]">
           <div>
             <h5 className="font-inter font-medium text-xl text-white">
               Our Company
@@ -127,12 +133,40 @@ export default function Footer() {
               </Link>
             </ul>
           </div>
+
+          <div className="lg:hidden">
+            <h5 className="font-inter font-medium text-xl text-white">
+              Subscribe
+            </h5>
+            <p className="mt-4 text-white font-inter text-sm">
+              Enter your email to get notified about our newest updates
+            </p>
+
+            <Link
+              href="/"
+              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-[18px] lg:mt-7"
+            >
+              <p className="font-inter text-sm">Name</p>
+              <div className="w-[10px] h-[18px] relative">
+                <Image src={ArrowRight} fill={true} alt="arrow right" />
+              </div>
+            </Link>
+            <Link
+              href="/"
+              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-3.5 lg:mt-5"
+            >
+              <p className="font-inter text-sm">Enter your email</p>
+              <div className="w-[10px] h-[18px] relative">
+                <Image src={ArrowRight} fill={true} alt="arrow right" />
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
 
-      <div className="w-full h-[1px] bg-white mt-3.5" />
+      <div className="w-full h-[1px] bg-white mt-7 lg:mt-3.5" />
 
-      <div className="px-14 mt-1.5 flex items-center justify-between">
+      <div className="px-[30px] mt-1.5 flex justify-between flex-col items-start lg:px-14 lg:flex-row lg:items-center">
         <ul className="flex items-center gap-4">
           <Image src={MailLogo} width={30} height={30} alt="mail" />
           <Image src={FacebookLogo} width={27} height={27} alt="facebook" />
@@ -140,11 +174,11 @@ export default function Footer() {
           <Image src={WhatsappLogo} width={28} height={28} alt="whatsapp" />
         </ul>
 
-        <p className="font-inter text-sm text-white">
+        <p className="font-inter text-sm text-white order-3 w-full mt-2.5 text-center lg:mt-0 lg:w-fit lg:order-2">
           2023 Kriya. All rights reserved.
         </p>
 
-        <p className="font-inter text-xl text-white font-medium">
+        <p className="font-inter text-xl text-white font-medium order-2 mt-3.5 lg:mt-0 lg:order-3">
           [Gambar license disini]
         </p>
       </div>
