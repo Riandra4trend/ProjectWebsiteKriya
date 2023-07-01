@@ -26,7 +26,7 @@ const poppins = Poppins({
 const inconsolata = Inconsolata({
   subsets: ["latin"],
   variable: "--font-inconsolata",
-  weight: ["400"],
+  weight: ["300", "400"],
 });
 
 export const metadata = {
