@@ -10,7 +10,7 @@ import TruckIcon from "@/assets/icons/landing/truck.svg";
 
 export default function HeaderSection() {
   return (
-    <div className="w-full pt-16 h-[700px] relative overflow-hidden px-8 md:pt-0 md:flex md:flex-col md:justify-center md:h-[1098px] md:px-11 lg:px-[130px]">
+    <section className="w-full pt-16 h-[700px] relative overflow-hidden px-8 md:pt-0 md:flex md:flex-col md:justify-center md:h-[1098px] md:px-11 lg:px-[130px]">
       <div className="absolute w-full top-0 left-0 h-[700px] -z-40 md:h-[1098px]">
         <Image
           className="object-cover"
@@ -126,6 +126,6 @@ export default function HeaderSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
