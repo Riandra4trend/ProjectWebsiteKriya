@@ -14,7 +14,7 @@ const prata = Prata({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
 });
 
 const poppins = Poppins({
@@ -26,7 +26,7 @@ const poppins = Poppins({
 const inconsolata = Inconsolata({
   subsets: ["latin"],
   variable: "--font-inconsolata",
-  weight: ["300", "400"],
+  weight: ["300", "400", "600"],
 });
 
 export const metadata = {

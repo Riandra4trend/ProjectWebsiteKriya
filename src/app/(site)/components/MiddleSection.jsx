@@ -5,7 +5,7 @@ import MiddleImage from "@/assets/images/landing/middle-img.png";
 
 export default function MiddleSection() {
   return (
-    <section className="flex flex-col items-start bg-[#CECECE] pt-11 px-8 pb-8 md:pt-[77px] md:px-[60px] md:pb-[97px] md:flex-row lg:p-0">
+    <section className="flex flex-col w-full items-start bg-[#CECECE] pt-11 px-8 pb-8 md:pt-[77px] md:px-[60px] md:pb-[97px] md:flex-row lg:p-0">
       <div className="w-[43vw] h-auto aspect-square relative shrink-0 lg:h-[831px] lg:aspect-auto lg:w-[55vw] xl:w-[59.2vw]">
         <Image
           className="lg:object-cover"
