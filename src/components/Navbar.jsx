@@ -52,7 +52,7 @@ export default function Navbar() {
             <Image src={MagnifyBlack} width={18} height={19} alt="search" />
           </label>
           <input
-            className="bg-transparent outline-none w-full font-inter text-sm"
+            className="bg-transparent outline-none w-full font-inter text-sm py-1 pl-0 border-none focus:ring-0"
             id="navbar-search"
             type="text"
           />

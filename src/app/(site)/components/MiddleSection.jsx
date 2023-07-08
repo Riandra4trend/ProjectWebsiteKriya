@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 // Asset imports
-import MiddleImage from "@/assets/images/landing/middle-img.png";
+import MiddleImage from "@/assets/images/kursi-2.png";
 
 export default function MiddleSection() {
   return (
