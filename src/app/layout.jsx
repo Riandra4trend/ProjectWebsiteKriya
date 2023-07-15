@@ -4,6 +4,7 @@ import { Inconsolata, Inter, Poppins, Prata } from "next/font/google";
 // Component imports
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Sidebar from "@/components/Sidebar";
 
 const prata = Prata({
   subsets: ["latin"],
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
         className={`${prata.variable} ${inter.variable} ${poppins.variable} ${inconsolata.variable}`}
       >
         <Navbar />
+        <Sidebar />
         {children}
         <Footer />
       </body>
