@@ -51,7 +51,7 @@ export default function RegisterPage() {
           </div>
 
           <div className="w-1/2 bg-[#1B2E3C] pl-2.5 pr-[18px] pb-5 pt-1.5 sm:pt-2.5 sm:pl-6 sm:pr-8 sm:pb-11">
-            <div className="w-4 h-auto aspect-[16/19] sm:-translate-x-1/2 sm:w-8">
+            <div className="w-4 h-auto relative aspect-[16/19] sm:-translate-x-1/2 sm:w-8">
               <Image src={KriyaLogo} fill={true} alt="logo" />
             </div>
 
