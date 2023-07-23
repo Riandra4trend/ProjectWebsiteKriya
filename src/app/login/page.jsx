@@ -10,15 +10,15 @@ import KriyaLogo from "@/assets/images/kriya-logo.svg";
 
 export default function RegisterPage() {
   return (
-    <main className="bg-[#D9D9D9] pt-3 px-8 pb-11 md:pt-6 md:pl-[50px] md:pr-[126px] md:pb-[68px] lg:pl-[80px] lg:pr-[80px] lg:pb-[150px] xl:pl-[130px] xl:pb-[200px]">
-      <p className="font-inter text-lg text-[#505050]">
+    <main className="bg-GRAY-200 pt-3 px-8 pb-11 md:pt-6 md:pl-[50px] md:pr-[126px] md:pb-[68px] lg:pl-[80px] lg:pr-[80px] lg:pb-[150px] xl:pl-[130px] xl:pb-[200px]">
+      <p className="font-inter text-lg text-DARK-400">
         <span className="text-black">Login /</span> Register
       </p>
 
       <h1 className="uppercase text-poppins text-2xl font-semibold mt-4 sm:text-3xl sm:mt-16 md:-ml-1 md:text-4xl">
         Login
       </h1>
-      <p className="text-[#505050] mt-1 font-inter text-[10px] sm:text-sm md:mt-2 md:text-base">
+      <p className="text-DARK-400 mt-1 font-inter text-[10px] sm:text-sm md:mt-2 md:text-base">
         If you are already have an existing account please login
       </p>
 
@@ -26,7 +26,7 @@ export default function RegisterPage() {
 
       <div className="flex flex-col justify-between lg:flex-row lg:pr-4 xl:pr-10">
         <div className="w-full flex-none sm:w-[62.3vw] lg:w-[36.1vw]">
-          <p className="text-[#505050] font-inter mt-4 w-full sm:mt-10">
+          <p className="text-DARK-400 font-inter mt-4 w-full sm:mt-10">
             If you don&apos;t have an account yet, you can register first and
             enjoy the benefits of joining our mailing list. As a bonus, the
             first registrants will receive a complimentary sample of our product
@@ -50,7 +50,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="w-1/2 bg-[#1B2E3C] pl-2.5 pr-[18px] pb-5 pt-1.5 sm:pt-2.5 sm:pl-6 sm:pr-8 sm:pb-11">
+          <div className="w-1/2 bg-BLUE-400 pl-2.5 pr-[18px] pb-5 pt-1.5 sm:pt-2.5 sm:pl-6 sm:pr-8 sm:pb-11">
             <div className="w-4 h-auto relative aspect-[16/19] sm:-translate-x-1/2 sm:w-8">
               <Image src={KriyaLogo} fill={true} alt="logo" />
             </div>

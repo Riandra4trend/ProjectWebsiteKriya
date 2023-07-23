@@ -24,7 +24,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-5 md:items-center md:mt-8 md:flex-row md:gap-7">
         <label
           htmlFor="fullName"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Full Name
         </label>
@@ -39,7 +39,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="emailAddress"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Email Address
         </label>
@@ -54,7 +54,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="phoneNumber"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Telephone Number
         </label>
@@ -69,7 +69,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="faxNumber"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Fax Number
         </label>
@@ -84,7 +84,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="password"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Your Password
         </label>
@@ -99,7 +99,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="confirmPassword"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Password Confirmation
         </label>
@@ -119,7 +119,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-5 md:items-center md:mt-8 md:flex-row md:gap-7">
         <label
           htmlFor="companyName"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           Company Name
         </label>
@@ -134,7 +134,7 @@ export default function RegisterForm() {
       <div className="flex flex-col mt-3.5 md:items-center md:mt-6 md:flex-row md:gap-7">
         <label
           htmlFor="abn"
-          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-[#505050]"
+          className="font-inter text-xs font-light md:w-[180px] md:text-right md:text-base md:text-DARK-400"
         >
           ABN
         </label>
@@ -165,7 +165,7 @@ export default function RegisterForm() {
 
       <button
         type="button"
-        className="bg-[#1B2E3C] flex items-center p-2 font-inter text-sm font-light mt-4 text-white uppercase md:p-2.5 md:ml-[208px] md:text-2xl lg:ml-[120px] lg:mt-7"
+        className="bg-BLUE-400 flex items-center p-2 font-inter text-sm font-light mt-4 text-white uppercase md:p-2.5 md:ml-[208px] md:text-2xl lg:ml-[120px] lg:mt-7"
       >
         Register
       </button>

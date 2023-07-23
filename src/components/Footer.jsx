@@ -13,7 +13,7 @@ import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 //! Tablet still unresponsive
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#1B2E3C] pt-3 pb-2.5 lg:pb-3 lg:pt-7">
+    <footer className="w-full bg-BLUE-400 pt-3 pb-2.5 lg:pb-3 lg:pt-7">
       <div className="flex px-[30px] justify-between flex-col lg:flex-row lg:px-14">
         <div className="flex gap-7">
           <div className="flex flex-row gap-3.5 items-start lg:pt-[37px] lg:gap-0 lg:flex-col">
@@ -26,10 +26,10 @@ export default function Footer() {
                 Kriya
               </h5>
 
-              <p className="font-inter mt-2 text-sm text-[#D9D9D9] lg:mt-[52px]">
+              <p className="font-inter mt-2 text-sm text-GRAY-200 lg:mt-[52px]">
                 Email us: Kriyaid@gmail.com
               </p>
-              <p className="font-inter text-sm mt-2.5 text-[#D9D9D9]">
+              <p className="font-inter text-sm mt-2.5 text-GRAY-200">
                 Phone us: +221029328
               </p>
             </div>
@@ -45,7 +45,7 @@ export default function Footer() {
 
             <Link
               href="/"
-              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-7"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-7"
             >
               <p className="font-inter text-sm">Name</p>
               <div className="w-[10px] h-[18px] relative">
@@ -54,7 +54,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/"
-              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-5"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-5"
             >
               <p className="font-inter text-sm">Enter your email</p>
               <div className="w-[10px] h-[18px] relative">
@@ -144,7 +144,7 @@ export default function Footer() {
 
             <Link
               href="/"
-              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-[18px] lg:mt-7"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-[18px] lg:mt-7"
             >
               <p className="font-inter text-sm">Name</p>
               <div className="w-[10px] h-[18px] relative">
@@ -153,7 +153,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/"
-              className="w-[227px] rounded-[10px] bg-[#D9D9D9] py-2 px-4 flex justify-between items-center mt-3.5 lg:mt-5"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-3.5 lg:mt-5"
             >
               <p className="font-inter text-sm">Enter your email</p>
               <div className="w-[10px] h-[18px] relative">

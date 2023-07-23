@@ -91,7 +91,7 @@ export default function Sidebar() {
           </ul>
           <div className="h-16 w-full py-5 px-3.5">
             <textarea
-              className="w-full bg-[#BCB5AB] h-[30px] border-none font-inter text-xs rounded-[10px]"
+              className="w-full bg-GRAY-600 h-[30px] border-none font-inter text-xs rounded-[10px]"
               type="text"
               placeholder="Message"
               value={currMessage}
@@ -110,7 +110,7 @@ export default function Sidebar() {
           style={{
             transform: contactOpen ? "translateX(0)" : "translateX(100%)",
           }}
-          className="fixed right-0 bottom-20 w-[196px] h-[254px] bg-[#1E2B3C] transition-all duration-500 px-8 py-5 z-[70] rounded-l-[10px] flex flex-col justify-between"
+          className="fixed right-0 bottom-20 w-[196px] h-[254px] bg-BLUE-400 transition-all duration-500 px-8 py-5 z-[70] rounded-l-[10px] flex flex-col justify-between"
           onMouseLeave={() => setContactOpen(false)}
         >
           <li className="w-full flex items-center gap-4">
@@ -141,7 +141,7 @@ export default function Sidebar() {
 
         <button
           onMouseEnter={() => setContactOpen(true)}
-          className="px-2 py-2.5 rounded-l-[10px] text-white font-inter bg-[#1E2B3C]"
+          className="px-2 py-2.5 rounded-l-[10px] text-white font-inter bg-BLUE-400"
         >
           <p style={{ writingMode: "vertical-lr" }} className="rotate-180">
             Contact
@@ -150,7 +150,7 @@ export default function Sidebar() {
 
         <button
           onClick={() => setChatOpen(true)}
-          className="w-10 h-10 bg-[#1E2B3C] flex items-center justify-center rounded-l-[10px]"
+          className="w-10 h-10 bg-BLUE-400 flex items-center justify-center rounded-l-[10px]"
         >
           <div className="w-8 h-8 relative ml-3 mb-1.5">
             <Image src={MessageIcon} fill={true} alt="Message Icon" />

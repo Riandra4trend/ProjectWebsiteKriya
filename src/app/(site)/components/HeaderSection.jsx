@@ -85,7 +85,7 @@ export default function HeaderSection() {
               </p>
             </div>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-[#BCB5AB] opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 opacity-50 px-4 pb-6">
               <div className="w-[7.9vw] h-auto aspect-[114/115] relative">
                 <Image src={ToolsIcon} fill={true} alt="" />
               </div>
@@ -111,7 +111,7 @@ export default function HeaderSection() {
               </p>
             </div>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-[#BCB5AB] opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 opacity-50 px-4 pb-6">
               <div className="w-[8.1vw] h-auto aspect-square relative">
                 <Image src={CoinIcon} fill={true} alt="" />
               </div>

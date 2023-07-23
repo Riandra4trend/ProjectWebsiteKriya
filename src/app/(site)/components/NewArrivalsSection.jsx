@@ -16,7 +16,7 @@ import Product12 from "@/assets/images/landing/new-arrivals/product12.png";
 
 export default function NewArrivalsSection() {
   return (
-    <section className="bg-[#D9D9D9] w-full pt-3 pb-8 md:pt-5 md:pb-[46px] lg:pt-10 lg:pb-[60px] xl:pb-[75px] xl:pt-[80px]">
+    <section className="bg-GRAY-200 w-full pt-3 pb-8 md:pt-5 md:pb-[46px] lg:pt-10 lg:pb-[60px] xl:pb-[75px] xl:pt-[80px]">
       <h3 className="font-inconsolata text-xl font-semibold w-full text-center">
         New Arrivals
       </h3>

@@ -10,10 +10,10 @@ const About = () => {
   const [more, setMore] = useState(false);
 
   return (
-    <div className="bg-[#D9D9D9] pt-5 pb-20">
+    <div className="bg-GRAY-200 pt-5 pb-20">
       <div className="container mx-auto font-prata text-[64px] flex justify-center">
         <span className="text-white pr-3">About</span>
-        <span className="text-[#BCB5AB]">Us</span>
+        <span className="text-GRAY-600">Us</span>
       </div>
 
       <div className="container mx-auto bg-black bg-opacity-50 rounded-3xl w-10/12 py-10">

@@ -17,34 +17,51 @@ import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 import { useState } from "react";
 
+const navigations = [
+  {
+    title: "Home",
+    link: "/",
+  },
+  {
+    title: "Collection",
+    link: "/",
+  },
+  {
+    title: "Services",
+    link: "/",
+  },
+  {
+    title: "Contact",
+    link: "/contact",
+  },
+  {
+    title: "About Us",
+    link: "/about",
+  },
+];
+
 export default function Navbar() {
   const [mobileShow, setMobileShow] = useState(false);
 
   return (
     <div className="w-full relative">
       {/* Desktop Navbar */}
-      <div className="hidden top-0 left-0 bg-[#1B2E3C] items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
+      <div className="hidden top-0 left-0 bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
         <Image src={KriyaLogo} width={54} height={54} alt="logo" />
 
-        <ul className="flex gap-10">
-          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
-            Home
-          </Link>
-          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
-            Collection
-          </Link>
-          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
-            Services
-          </Link>
-          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
-            Contact
-          </Link>
-          <Link href="/" className="font-prata text-[#C5BEB6] text-sm">
-            About Us
-          </Link>
+        <ul className="flex gap-20">
+          {navigations.map((nav, index) => (
+            <Link
+              key={index}
+              href={nav.link}
+              className="font-prata text-white hover:text-CREAM-400 text-sm"
+            >
+              {nav.title}
+            </Link>
+          ))}
         </ul>
 
-        <div className="flex rounded-[10px] w-[179px] bg-[#C5BEB6] items-center px-2.5 py-1.5">
+        <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
           <label
             htmlFor="navbar-search"
             className="block w-[18px] h-[19px] shrink-0 mr-2.5"
@@ -60,13 +77,13 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Navbar */}
-      <div className="w-full relative flex items-center pl-12 pr-[30px] py-9 bg-[#1B2E3C] justify-between md:pl-[60px] md:pr-[57px] md:py-8 lg:hidden">
+      <div className="w-full relative flex items-center pl-12 pr-[30px] py-9 bg-BLUE-400 justify-between md:pl-[60px] md:pr-[57px] md:py-8 lg:hidden">
         {/* Sidebar */}
         <div
           style={{
             transform: mobileShow ? "translateX(0)" : "translateX(-100%)",
           }}
-          className="fixed h-full z-10 overflow-auto transition-transform top-0 left-0 w-full bg-[#1B2E3C] pt-5"
+          className="fixed h-full z-10 overflow-auto transition-transform top-0 left-0 w-full bg-BLUE-400 pt-5"
         >
           <div className="flex justify-between items-center pl-[38px] pr-[33px] md:px-12">
             <div className="flex items-center gap-4">

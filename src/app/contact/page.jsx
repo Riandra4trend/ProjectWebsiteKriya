@@ -11,7 +11,7 @@ import ContactForm from "./components/ContactForm";
 
 export default function ContactPage() {
   return (
-    <main className="flex flex-col items-center py-7 px-9 bg-[#D9D9D9] sm:px-11 sm:py-11 lg:pt-[74px] lg:px-[70px] xl:px-[130px]">
+    <main className="flex flex-col items-center py-7 px-9 bg-GRAY-200 sm:px-11 sm:py-11 lg:pt-[74px] lg:px-[70px] xl:px-[130px]">
       <h2 className="capitalize font-inter font-semibold text-xl">
         Get In Touch With Us
       </h2>
@@ -62,7 +62,7 @@ export default function ContactPage() {
         <div className="flex-1">
           <ContactForm />
         </div>
-        <div className="bg-[#CECECE] flex-1 hidden sm:block"></div>
+        <div className="bg-GRAY-400 flex-1 hidden sm:block"></div>
       </div>
     </main>
   );

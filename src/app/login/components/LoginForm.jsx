@@ -47,7 +47,7 @@ export default function LoginForm() {
       <div className="flex mt-2.5 justify-between">
         <Link
           href="/register"
-          className="block capitalize text-[#505050] font-inter text-[10px] sm:text-xs md:text-sm"
+          className="block capitalize text-DARK-400 font-inter text-[10px] sm:text-xs md:text-sm"
         >
           Forgot Password
         </Link>
@@ -55,7 +55,7 @@ export default function LoginForm() {
         <button
           type="submit"
           onClick={handleSubmit}
-          className="uppercase text-white font-inter text-sm font-light px-3 py-2 bg-[#1B2E3C]"
+          className="uppercase text-white font-inter text-sm font-light px-3 py-2 bg-BLUE-400"
         >
           Login
         </button>

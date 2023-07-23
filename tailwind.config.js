@@ -18,6 +18,22 @@ module.exports = {
         poppins: ["var(--font-poppins)"],
         inconsolata: ["var(--font-inconsolata)"],
       },
+      colors: {
+        BLUE: {
+          400: "#1B2E3C",
+        },
+        CREAM: {
+          400: "#C5BEB6",
+        },
+        GRAY: {
+          200: "#D9D9D9",
+          400: "#CECECE",
+          600: "#BCB5AB",
+        },
+        DARK: {
+          400: "#505050",
+        },
+      },
     },
   },
   plugins: [require("@tailwindcss/forms")],
