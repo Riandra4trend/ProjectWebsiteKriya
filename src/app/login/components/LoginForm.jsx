@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { signIn } from "next-auth/react";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = async () => {
-    // handle submit
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    signIn("credentials", { email, password, callbackUrl:"http://localhost:3000/" });
   };
 
   return (
-    <form className="w-full" onSubmit={(e) => e.preventDefault()}>
+    <form className="w-full" onSubmit={handleSubmit}>
       <div className="flex flex-col mt-3.5">
         <label
           htmlFor="emailAddress"

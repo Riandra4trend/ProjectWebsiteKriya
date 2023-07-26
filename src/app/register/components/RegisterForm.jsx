@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-hot-toast";
+
 
 export default function RegisterForm() {
   // Component states
@@ -14,9 +17,36 @@ export default function RegisterForm() {
   const [companyName, setCompanyName] = useState("");
   const [abn, setAbn] = useState("");
   const [agreement, setAgreement] = useState(false);
+  
+  const router = useRouter();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          fax,
+          password,
+          companyName,
+          abn,
+        }),
+      });
+      res.status === 201 && router.push("/login");
+    } catch (err) {
+      toast.error(err.message);
+    }
+  }
 
   return (
-    <form className="w-full" onSubmit={(e) => e.preventDefault()}>
+    <form className="w-full" onSubmit={handleSubmit}>
       <h3 className="capitalize font-inter font-light mt-3  md:text-lg md:mt-4">
         Your personal & contact details
       </h3>
@@ -164,7 +194,6 @@ export default function RegisterForm() {
       </div>
 
       <button
-        type="button"
         className="bg-BLUE-400 flex items-center p-2 font-inter text-sm font-light mt-4 text-white uppercase md:p-2.5 md:ml-[208px] md:text-2xl lg:ml-[120px] lg:mt-7"
       >
         Register
