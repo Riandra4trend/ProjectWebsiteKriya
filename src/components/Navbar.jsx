@@ -24,11 +24,11 @@ const navigations = [
   },
   {
     title: "Collection",
-    link: "/",
+    link: "/collections",
   },
   {
     title: "Services",
-    link: "/",
+    link: "/services",
   },
   {
     title: "Contact",
@@ -49,7 +49,7 @@ export default function Navbar() {
       <div className="hidden top-0 left-0 bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
         <Image src={KriyaLogo} width={54} height={54} alt="logo" />
 
-        <ul className="flex gap-20">
+        <ul className="flex gap-10 items-center xl:gap-20">
           {navigations.map((nav, index) => (
             <Link
               key={index}
@@ -59,6 +59,11 @@ export default function Navbar() {
               {nav.title}
             </Link>
           ))}
+          <Link href="/login">
+            <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
+              Login
+            </div>
+          </Link>
         </ul>
 
         <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
@@ -83,7 +88,7 @@ export default function Navbar() {
           style={{
             transform: mobileShow ? "translateX(0)" : "translateX(-100%)",
           }}
-          className="fixed h-full z-10 overflow-auto transition-transform top-0 left-0 w-full bg-BLUE-400 pt-5"
+          className="fixed h-full z-[70] overflow-auto transition-transform top-0 left-0 w-full bg-BLUE-400 pt-5"
         >
           <div className="flex justify-between items-center pl-[38px] pr-[33px] md:px-12">
             <div className="flex items-center gap-4">
@@ -104,61 +109,26 @@ export default function Navbar() {
           <div className="w-full h-[1px] bg-white mt-2.5" />
 
           <ul className="pt-10 pb-14 pl-[38px] pr-[33px] md:px-12">
-            <Link href="/" className="flex items-center justify-between">
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Home
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="home" />
-              </div>
-            </Link>
+            {navigations.map((nav, idx) => (
+              <Link
+                key={idx}
+                href={nav.link}
+                className="flex items-center justify-between first:mt-0 mt-10 md:mt-16"
+                onClick={() => setMobileShow(false)}
+              >
+                <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                  {nav.title}
+                </p>
+                <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                  <Image src={ArrowRight} fill={true} alt="home" />
+                </div>
+              </Link>
+            ))}
+
             <Link
-              href="/"
+              href="/register"
               className="flex items-center justify-between mt-10 md:mt-16"
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Collections
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="collection" />
-              </div>
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center justify-between mt-10 md:mt-16"
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Services
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="services" />
-              </div>
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center justify-between mt-10 md:mt-16"
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Contact
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="contact" />
-              </div>
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center justify-between mt-10 md:mt-16"
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                About Us
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="about us" />
-              </div>
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center justify-between mt-10 md:mt-16"
+              onClick={() => setMobileShow(false)}
             >
               <p className="text-white font-poppins font-light text-xl md:text-4xl">
                 Register
@@ -168,8 +138,9 @@ export default function Navbar() {
               </div>
             </Link>
             <Link
-              href="/"
+              href="/login"
               className="flex items-center justify-between mt-10 md:mt-16"
+              onClick={() => setMobileShow(false)}
             >
               <p className="text-white font-poppins font-light text-xl md:text-4xl">
                 Login
