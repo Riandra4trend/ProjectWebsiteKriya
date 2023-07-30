@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -42,6 +43,11 @@ const navigations = [
 
 export default function Navbar() {
   const [mobileShow, setMobileShow] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const router = useRouter();
+
+  const handleEnter = () => router.push("/collections");
 
   return (
     <div className="w-full relative">
@@ -77,6 +83,14 @@ export default function Navbar() {
             className="bg-transparent outline-none w-full font-inter text-sm py-1 pl-0 border-none focus:ring-0"
             id="navbar-search"
             type="text"
+            value={query}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleEnter();
+                setQuery("");
+              }
+            }}
+            onChange={(e) => setQuery(e.target.value)}
           />
         </div>
       </div>
