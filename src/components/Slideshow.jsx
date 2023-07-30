@@ -12,7 +12,7 @@ export default function BottomSection() {
       <div className="w-[71.3vw] h-auto aspect-square relative shrink-0 md:w-[33.2vw] lg:w-[30.1vw]">
         <Image src={Bottom1} fill={true} alt="bottom 1" />
       </div>
-      <div className="w-[30.1vw] h-auto aspect-square relative shrink-0 md:w-[33.2vw] lg:w-[30.1vw]">
+      <div className="w-[71.3vw] h-auto aspect-square relative shrink-0 md:w-[33.2vw] lg:w-[30.1vw]">
         <Image src={Bottom2} fill={true} alt="bottom 2" />
       </div>
       <div className="w-[71.3vw] h-auto aspect-square relative shrink-0 md:w-[33.2vw] lg:w-[30.1vw]">

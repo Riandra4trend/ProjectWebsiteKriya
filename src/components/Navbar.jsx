@@ -24,7 +24,7 @@ const navigations = [
   },
   {
     title: "Collection",
-    link: "/",
+    link: "/collections",
   },
   {
     title: "Services",
