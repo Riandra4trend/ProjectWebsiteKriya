@@ -16,7 +16,10 @@ import MailLogo from "@/assets/icons/mail.svg";
 import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
+
 import { useState } from "react";
+import { useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
 
 const navigations = [
   {
@@ -46,6 +49,9 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
 
   const router = useRouter();
+  const { data: session } = useSession();
+
+  const handleLogout = () => { signOut()};
 
   const handleEnter = () => router.push("/collections");
 
@@ -65,11 +71,23 @@ export default function Navbar() {
               {nav.title}
             </Link>
           ))}
-          <Link href="/login">
-            <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
-              Login
-            </div>
-          </Link>
+          {/* Bener ga ini rap */}
+          <div>
+            {session?.user.email ? (
+              <div
+                className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm"
+                onClick={handleLogout}
+              >
+                Logout
+              </div>
+            ) : (
+              <Link href="/login">
+                <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
+                  Login
+                </div>
+              </Link>
+            )}
+          </div>
         </ul>
 
         <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
