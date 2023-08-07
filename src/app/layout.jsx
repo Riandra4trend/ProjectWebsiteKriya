@@ -6,6 +6,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Sidebar from "@/components/Sidebar";
 
+// Context imports
+import AuthContext from "@/app/context/AuthContext";
+
 const prata = Prata({
   subsets: ["latin"],
   variable: "--font-prata",
@@ -41,10 +44,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${prata.variable} ${inter.variable} ${poppins.variable} ${inconsolata.variable}`}
       >
+        <AuthContext>
         <Navbar />
         <Sidebar />
         {children}
         <Footer />
+        </AuthContext>
       </body>
     </html>
   );
