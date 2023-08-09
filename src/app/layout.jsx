@@ -8,6 +8,7 @@ import Sidebar from "@/components/Sidebar";
 
 // Context imports
 import AuthContext from "@/app/context/AuthContext";
+import ToasterContext from "@/app/context/ToasterContext";
 
 const prata = Prata({
   subsets: ["latin"],
@@ -44,7 +45,8 @@ export default function RootLayout({ children }) {
       <body
         className={`${prata.variable} ${inter.variable} ${poppins.variable} ${inconsolata.variable}`}
       >
-        <AuthContext>
+        <AuthContext >
+        <ToasterContext />
         <Navbar />
         <Sidebar />
         {children}

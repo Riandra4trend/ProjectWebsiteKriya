@@ -1,16 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-hot-toast";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const router = useRouter();
+  const session = useSession();
+
+  useEffect(() => {
+    if (session?.status === "authenticated") {
+      router.push("/");
+    }
+  })
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    signIn("credentials", { email, password, callbackUrl:"http://localhost:3000/" });
+    signIn("credentials",
+      { email, password, redirect: false })
+      .then((callback) => {
+        if (callback?.error) {
+          toast.error(callback.error)
+        }
+
+        if(callback?.ok && !callback?.error) {
+          toast.success('Logged in successfully!')
+        }
+    });
   };
 
   return (
@@ -56,7 +78,6 @@ export default function LoginForm() {
 
         <button
           type="submit"
-          onClick={handleSubmit}
           className="uppercase text-white font-inter text-sm font-light px-3 py-2 bg-BLUE-400"
         >
           Login

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
-
+import axios from "axios"
 
 export default function RegisterForm() {
   // Component states
@@ -17,32 +17,25 @@ export default function RegisterForm() {
   const [companyName, setCompanyName] = useState("");
   const [abn, setAbn] = useState("");
   const [agreement, setAgreement] = useState(false);
-  
+
   const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    try {
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          fullName,
-          email,
-          phone,
-          fax,
-          password,
-          companyName,
-          abn,
-        }),
-      });
-      res.status === 201 && router.push("/login");
-    } catch (err) {
-      toast.error(err.message);
-    }
+    
+    if (!agreement) return toast.error('Please agree to the terms and conditions!')
+    
+    axios.post('/api/auth/register', {
+      fullName,
+      email,
+      phone,
+      fax,
+      password,
+      companyName,
+      abn,})
+    .then(() => toast.success('User has been registered!') && router.push('/login'))
+    .catch((error) => 
+      toast.error(error.message))
   }
 
   return (
