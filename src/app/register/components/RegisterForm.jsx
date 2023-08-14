@@ -35,7 +35,7 @@ export default function RegisterForm() {
       abn,})
     .then(() => toast.success('User has been registered!') && router.push('/login'))
     .catch((error) => 
-      toast.error(error.message))
+      console.log(error))
   }
 
   return (

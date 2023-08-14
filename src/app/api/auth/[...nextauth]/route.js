@@ -1,5 +1,4 @@
-import connectMongoDB from "@/helpers/db";
-import User from "@/models/userModel";
+import { prisma } from "@/lib/prisma";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
@@ -14,9 +13,13 @@ export const authOptions = {
                 password: { label: "Password", type: "password", required: true }
             },
             async authorize(credentials) {
-                await connectMongoDB()
                 try{
-                    const user = await User.findOne({ email: credentials.email })
+                    const user = await prisma.users.findUnique({
+                        where: {
+                            email: credentials.email
+                        }
+                    })
+
                     if (user) {
                         const isPasswordCorrect = await bcrypt.compare(credentials.password, user.password) 
                         if (isPasswordCorrect) {
