@@ -10,6 +10,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  ADMIN
+  USER
+}
+
 model users {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
   fullName    String
@@ -19,7 +24,37 @@ model users {
   fax         Int
   companyName String
   abn         Int
-  role        String
+  role        Role     @default(USER)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+enum furniture {
+  accessories
+  bed
+  chair
+  desk
+  lamp
+  table
+}
+
+enum type {
+  FOB
+  Tropica
+}
+
+model products {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  dimension     String
+  price         Float
+  description   String
+  detail        String
+  delivery      String
+  image         String[]
+  furniture     furniture
+  furnitureType String?
+  type          type      @default(FOB)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
