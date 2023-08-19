@@ -37,12 +37,12 @@ export default function LoginPopup() {
     if (scale === 0.85) {
       setShow(true)
     }
-  }, 1000)
+  }, 1000 * 60 * 3)
   setTimeout(() => {
     if (scale === 0.85) {
       setScale(1)
     }
-  }, 1100)
+  }, 1000 * 60 * 3 + 100)
 
   return (
     <div
