@@ -5,6 +5,7 @@ import { Inconsolata, Inter, Poppins, Prata } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Sidebar from "@/components/Sidebar";
+import LoginPopup from "@/components/LoginPopup";
 
 // Context imports
 import AuthContext from "@/app/context/AuthContext";
@@ -45,12 +46,17 @@ export default function RootLayout({ children }) {
       <body
         className={`${prata.variable} ${inter.variable} ${poppins.variable} ${inconsolata.variable}`}
       >
-        <AuthContext >
-        <ToasterContext />
-        <Navbar />
-        <Sidebar />
-        {children}
-        <Footer />
+        <AuthContext>
+          <ToasterContext />
+          <div className="relative">
+            <div className="fixed left-0 top-0 z-[80] w-full">
+              <LoginPopup />
+            </div>
+            <Navbar />
+            <Sidebar />
+            {children}
+            <Footer />
+          </div>
         </AuthContext>
       </body>
     </html>
