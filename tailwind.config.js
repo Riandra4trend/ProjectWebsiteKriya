@@ -24,6 +24,7 @@ module.exports = {
         },
         CREAM: {
           400: "#C5BEB6",
+          600: "#A09A91",
         },
         GRAY: {
           200: "#D9D9D9",

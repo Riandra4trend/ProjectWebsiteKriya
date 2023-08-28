@@ -1,4 +1,5 @@
 import Image from "next/image";
+import clsx from "clsx";
 
 // Asset imports
 import collections from "@/constants/collections.json";
@@ -28,7 +29,31 @@ export default function CollectionsPage() {
             >
               {collections.map((collection, idx) => (
                 <li key={idx}>
-                  <div className="w-[77.7vw] bg-purple-200 h-auto aspect-[380/315] relative md:w-[39.9vw] lg:w-[26.3vw]"></div>
+                  <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                    <div
+                      className={clsx(
+                        "w-[77.7vw] transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                        collection.image.length > 1
+                          ? "group-hover:-translate-x-full"
+                          : ""
+                      )}
+                    >
+                      <Image
+                        src={collection.image[0]}
+                        fill={true}
+                        alt="Product Image"
+                      />
+                    </div>
+                    {collection.image.length > 1 && (
+                      <div className="w-[77.7vw] group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                        <Image
+                          src={collection.image[1]}
+                          fill={true}
+                          alt="Product Image"
+                        />
+                      </div>
+                    )}
+                  </div>
                   <h5 className="font-inter font-semibold w-full text-lg mt-5">
                     $ {collection.price}
                   </h5>
