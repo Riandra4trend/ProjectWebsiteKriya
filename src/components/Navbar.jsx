@@ -58,9 +58,9 @@ const navigations = [
 export default function Navbar() {
   const [mobileShow, setMobileShow] = useState(false);
   const [query, setQuery] = useState("");
-  const [showCollection, setShowCollection] = useState(true);
+  const [showCollection, setShowCollection] = useState(false);
 
-  navigations.forEach(nav => nav.action = () => setShowCollection(false))
+  navigations.forEach((nav) => (nav.action = () => setShowCollection(false)));
   navigations[1].action = () => setShowCollection(!showCollection);
 
   const router = useRouter();

@@ -10,6 +10,8 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
+import contacts from "@/constants/contacts.json";
+
 //! Tablet still unresponsive
 export default function Footer() {
   return (
@@ -27,10 +29,10 @@ export default function Footer() {
               </h5>
 
               <p className="font-inter mt-2 text-sm text-GRAY-200 lg:mt-[52px]">
-                Email us: Kriyaid@gmail.com
+                Email us: {contacts.email}
               </p>
               <p className="font-inter text-sm mt-2.5 text-GRAY-200">
-                Phone us: +221029328
+                Phone us: {contacts.whatsapp}
               </p>
             </div>
           </div>
@@ -71,7 +73,7 @@ export default function Footer() {
             </h5>
             <div className="w-full h-[1px] bg-white mt-2" />
             <ul className="flex flex-col">
-              <Link href="/" className="font-inter mt-4 text-white">
+              <Link href="/about" className="font-inter mt-4 text-white">
                 About us
               </Link>
               <Link href="/" className="font-inter mt-3.5 text-white">
@@ -101,7 +103,7 @@ export default function Footer() {
               <Link href="/" className="font-inter mt-3.5 text-white">
                 Quality control
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
+              <Link href="/contact" className="font-inter mt-3.5 text-white">
                 Contact
               </Link>
             </ul>
@@ -168,10 +170,18 @@ export default function Footer() {
 
       <div className="px-[30px] mt-1.5 flex justify-between flex-col items-start lg:px-14 lg:flex-row lg:items-center">
         <ul className="flex items-center gap-4">
-          <Image src={MailLogo} width={30} height={30} alt="mail" />
-          <Image src={FacebookLogo} width={27} height={27} alt="facebook" />
-          <Image src={InstagramLogo} width={32} height={32} alt="instagram" />
-          <Image src={WhatsappLogo} width={28} height={28} alt="whatsapp" />
+          <Link href="/contact">
+            <Image src={MailLogo} width={30} height={30} alt="mail" />
+          </Link>
+          <Link href={contacts.facebook} target="_blank">
+            <Image src={FacebookLogo} width={27} height={27} alt="facebook" />
+          </Link>
+          <Link href={contacts.instagram} target="_blank">
+            <Image src={InstagramLogo} width={32} height={32} alt="instagram" />
+          </Link>
+          <Link href={contacts.whatsapp} target="_blank">
+            <Image src={WhatsappLogo} width={28} height={28} alt="whatsapp" />
+          </Link>
         </ul>
 
         <p className="font-inter text-sm text-white order-3 w-full mt-2.5 text-center lg:mt-0 lg:w-fit lg:order-2">
