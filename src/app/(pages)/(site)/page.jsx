@@ -1,5 +1,5 @@
-import HeaderSection from "@/app/(site)/components/HeaderSection";
-import MiddleSection from "@/app/(site)/components/MiddleSection";
+import HeaderSection from "./components/HeaderSection";
+import MiddleSection from "./components/MiddleSection";
 import NewArrivalsSection from "./components/NewArrivalsSection";
 import Slideshow from "@/components/Slideshow";
 
