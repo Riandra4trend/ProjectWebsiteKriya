@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 // Asset imports
@@ -11,6 +12,8 @@ import InstagramLogo from "@/assets/icons/instagram.svg";
 import MailLogo from "@/assets/icons/mail.svg";
 import FacebookLogo from "@/assets/icons/facebook.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
+
+import contacts from "@/constants/contacts.json";
 
 // TODO: Add auto scroll to bottom when new message is added
 export default function Sidebar() {
@@ -113,30 +116,38 @@ export default function Sidebar() {
           className="fixed right-0 bottom-20 w-[196px] h-[254px] bg-BLUE-400 transition-all duration-500 px-8 py-5 z-[70] rounded-l-[10px] flex flex-col justify-between"
           onMouseLeave={() => setContactOpen(false)}
         >
-          <li className="w-full flex items-center gap-4">
-            <div className="w-[30px] h-[30px] relative">
-              <Image src={MailLogo} fill={true} alt="Mail Logo" />
-            </div>
-            <p className="text-white font-inter">E-Mail</p>
-          </li>
-          <li className="w-full flex items-center gap-4">
-            <div className="w-[30px] h-[30px] relative">
-              <Image src={WhatsappLogo} fill={true} alt="WhatsApp Logo" />
-            </div>
-            <p className="text-white font-inter">WhatsApp</p>
-          </li>
-          <li className="w-full flex items-center gap-4">
-            <div className="w-[30px] h-[30px] relative">
-              <Image src={FacebookLogo} fill={true} alt="Facebook Logo" />
-            </div>
-            <p className="text-white font-inter">Facebook</p>
-          </li>
-          <li className="w-full flex items-center gap-4">
-            <div className="w-[30px] h-[30px] relative">
-              <Image src={InstagramLogo} fill={true} alt="Mail Logo" />
-            </div>
-            <p className="text-white font-inter">Instagram</p>
-          </li>
+          <Link href="/contact">
+            <li className="w-full flex items-center gap-4">
+              <div className="w-[30px] h-[30px] relative">
+                <Image src={MailLogo} fill={true} alt="Mail Logo" />
+              </div>
+              <p className="text-white font-inter">E-Mail</p>
+            </li>
+          </Link>
+          <Link href={contacts.whatsapp} target="_blank">
+            <li className="w-full flex items-center gap-4">
+              <div className="w-[30px] h-[30px] relative">
+                <Image src={WhatsappLogo} fill={true} alt="WhatsApp Logo" />
+              </div>
+              <p className="text-white font-inter">WhatsApp</p>
+            </li>
+          </Link>
+          <Link href={contacts.facebook} target="_blank">
+            <li className="w-full flex items-center gap-4">
+              <div className="w-[30px] h-[30px] relative">
+                <Image src={FacebookLogo} fill={true} alt="Facebook Logo" />
+              </div>
+              <p className="text-white font-inter">Facebook</p>
+            </li>
+          </Link>
+          <Link href={contacts.instagram} target="_blank">
+            <li className="w-full flex items-center gap-4">
+              <div className="w-[30px] h-[30px] relative">
+                <Image src={InstagramLogo} fill={true} alt="Mail Logo" />
+              </div>
+              <p className="text-white font-inter">Instagram</p>
+            </li>
+          </Link>
         </ul>
 
         <button

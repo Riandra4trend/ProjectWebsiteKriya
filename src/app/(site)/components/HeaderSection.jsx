@@ -25,9 +25,9 @@ export default function HeaderSection() {
           <h1 className="font-prata text-white text-3xl drop-shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
             Welcome
           </h1>
-          <p className="font-prata absolute top-1 left-[1px] text-3xl -z-10 hidden lg:block">
+          <h1 className="font-prata absolute top-1 left-[1px] text-3xl -z-10 hidden lg:block">
             Welcome
-          </p>
+          </h1>
         </div>
 
         <div className="relative mt-6 lg:mt-5">

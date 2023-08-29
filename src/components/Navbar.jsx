@@ -3,6 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useSession, signOut } from "next-auth/react";
+
+// Component imports
+import CollectionDropdown from "./CollectionDropdown";
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -17,99 +22,133 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
-import { useState } from "react";
-import { useSession } from "next-auth/react";
-import { signOut } from "next-auth/react";
-
 const navigations = [
   {
     title: "Home",
+    type: "LINK",
     link: "/",
+    action: null,
   },
   {
     title: "Collection",
-    link: "/collections",
+    type: "BUTTON",
+    link: "",
+    action: null,
   },
   {
     title: "Services",
+    type: "LINK",
     link: "/services",
+    action: null,
   },
   {
     title: "Contact",
+    type: "LINK",
     link: "/contact",
+    action: null,
   },
   {
     title: "About Us",
+    type: "LINK",
     link: "/about",
+    action: null,
   },
 ];
 
 export default function Navbar() {
   const [mobileShow, setMobileShow] = useState(false);
   const [query, setQuery] = useState("");
+  const [showCollection, setShowCollection] = useState(false);
+
+  navigations.forEach((nav) => (nav.action = () => setShowCollection(false)));
+  navigations[1].action = () => setShowCollection(!showCollection);
 
   const router = useRouter();
   const { data: session } = useSession();
 
-  const handleLogout = () => { signOut()};
+  const handleLogout = () => {
+    signOut();
+  };
 
   const handleEnter = () => router.push("/collections");
 
   return (
     <div className="w-full relative">
       {/* Desktop Navbar */}
-      <div className="hidden top-0 left-0 bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
-        <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+      <div className="w-full relative">
+        <div className="hidden top-0 left-0 z-20 relative bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
+          <Image src={KriyaLogo} width={54} height={54} alt="logo" />
 
-        <ul className="flex gap-10 items-center xl:gap-20">
-          {navigations.map((nav, index) => (
-            <Link
-              key={index}
-              href={nav.link}
-              className="font-prata text-white hover:text-CREAM-400 text-sm"
-            >
-              {nav.title}
-            </Link>
-          ))}
-          {/* Bener ga ini rap */}
-          <div>
-            {session?.user.email ? (
-              <div
-                className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm"
-                onClick={handleLogout}
-              >
-                Logout
-              </div>
-            ) : (
-              <Link href="/login">
-                <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
-                  Login
-                </div>
-              </Link>
+          <ul className="flex gap-10 items-center xl:gap-20">
+            {navigations.map((nav, index) =>
+              nav.type === "LINK" ? (
+                <Link
+                  key={index}
+                  href={nav.link}
+                  onClick={nav.action}
+                  className="font-prata text-white hover:text-CREAM-400 text-sm"
+                >
+                  {nav.title}
+                </Link>
+              ) : (
+                <button
+                  key={index}
+                  onClick={nav.action}
+                  className="font-prata text-white hover:text-CREAM-400 text-sm"
+                >
+                  {nav.title}
+                </button>
+              )
             )}
-          </div>
-        </ul>
+            {/* Bener ga ini rap */}
+            <div>
+              {session?.user.email ? (
+                <div
+                  className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </div>
+              ) : (
+                <Link href="/login">
+                  <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
+                    Login
+                  </div>
+                </Link>
+              )}
+            </div>
+          </ul>
 
-        <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
-          <label
-            htmlFor="navbar-search"
-            className="block w-[18px] h-[19px] shrink-0 mr-2.5"
-          >
-            <Image src={MagnifyBlack} width={18} height={19} alt="search" />
-          </label>
-          <input
-            className="bg-transparent outline-none w-full font-inter text-sm py-1 pl-0 border-none focus:ring-0"
-            id="navbar-search"
-            type="text"
-            value={query}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleEnter();
-                setQuery("");
-              }
-            }}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
+            <label
+              htmlFor="navbar-search"
+              className="block w-[18px] h-[19px] shrink-0 mr-2.5"
+            >
+              <Image src={MagnifyBlack} width={18} height={19} alt="search" />
+            </label>
+            <input
+              className="bg-transparent outline-none w-full font-inter text-sm py-1 pl-0 border-none focus:ring-0"
+              id="navbar-search"
+              type="text"
+              value={query}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleEnter();
+                  setQuery("");
+                }
+              }}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            transform: showCollection ? "translateY(100%)" : null,
+          }}
+          className="w-full absolute z-[15] bottom-0 transition-transform duration-500"
+        >
+          <CollectionDropdown navigateAction={navigations[1].action} />
         </div>
       </div>
 

@@ -6,6 +6,8 @@ import MailLogo from "@/assets/icons/contact/mail-black.svg";
 import FacebookLogo from "@/assets/icons/contact/facebook-black.svg";
 import InstagramLogo from "@/assets/icons/contact/instagram-black.svg";
 
+import contacts from "@/constants/contacts.json";
+
 // Component imports
 import ContactForm from "./components/ContactForm";
 
@@ -25,7 +27,7 @@ export default function ContactPage() {
             <Image src={WhatsappLogo} fill={true} alt="Whatsapp Logo" />
           </div>
           <p className="font-inter font-semibold text-xl min-w-fit sm:text-lg md:text-xl">
-            Insert Phone Number
+            {contacts.whatsapp}
           </p>
         </li>
         <li className="flex gap-4 items-center -ml-1">
@@ -33,7 +35,7 @@ export default function ContactPage() {
             <Image src={MailLogo} fill={true} alt="Mail Logo" />
           </div>
           <p className="font-inter font-semibold text-xl ml-1 min-w-fit sm:text-lg md:text-xl">
-            Insert Email
+            {contacts.email}
           </p>
         </li>
         <li className="flex gap-7 items-center -ml-0.5">
@@ -45,7 +47,7 @@ export default function ContactPage() {
             />
           </div>
           <p className="font-inter font-semibold text-xl ml-0.5 min-w-fit sm:text-lg md:text-xl">
-            Insert Account Name
+            {contacts.facebook}
           </p>
         </li>
         <li className="flex gap-4 items-center -ml-1.5">
@@ -53,7 +55,7 @@ export default function ContactPage() {
             <Image src={InstagramLogo} fill={true} alt="Instagram Logo" />
           </div>
           <p className="font-inter font-semibold text-xl ml-1.5 min-w-fit sm:text-lg md:text-xl">
-            Insert Username
+            {contacts.instagram}
           </p>
         </li>
       </ul>
