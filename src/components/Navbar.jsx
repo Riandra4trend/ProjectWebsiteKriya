@@ -76,7 +76,14 @@ export default function Navbar() {
     <div className="w-full relative">
       {/* Desktop Navbar */}
       <div className="w-full relative">
-        <div className="hidden top-0 left-0 z-20 relative bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
+        <div
+          style={{ display: showCollection ? "block" : "none" }}
+          onClick={() => {
+            setShowCollection(false);
+          }}
+          className="w-full h-full fixed top-0 left-0 z-20"
+        />
+        <div className="hidden top-0 left-0 z-[35] relative bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
           <Image src={KriyaLogo} width={54} height={54} alt="logo" />
 
           <ul className="flex gap-10 items-center xl:gap-20">
@@ -146,7 +153,7 @@ export default function Navbar() {
           style={{
             transform: showCollection ? "translateY(100%)" : null,
           }}
-          className="w-full absolute z-[15] bottom-0 transition-transform duration-500"
+          className="w-full absolute z-30 bottom-0 transition-transform duration-500"
         >
           <CollectionDropdown navigateAction={navigations[1].action} />
         </div>
