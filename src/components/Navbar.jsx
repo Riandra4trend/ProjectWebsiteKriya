@@ -70,7 +70,7 @@ export default function Navbar() {
     signOut();
   };
 
-  const handleEnter = () => router.push("/collections");
+  const handleEnter = () => router.push(`/collections/${query}`);
 
   return (
     <div className="w-full relative">

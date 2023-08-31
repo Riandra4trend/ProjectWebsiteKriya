@@ -14,7 +14,17 @@ export default async function CollectionsPage({ params }) {
       const decoded = decodeURIComponent(params.furniture)
       const products = await prisma.products.findMany({
         where: {
-          furnitureType: decoded,
+          OR: [
+            {
+              furnitureType: decoded,
+            },
+            {
+              name: {
+                contains: decoded,
+                mode: "insensitive",
+              },
+            },
+          ],
         },
         orderBy: {
           updatedAt: "desc",
