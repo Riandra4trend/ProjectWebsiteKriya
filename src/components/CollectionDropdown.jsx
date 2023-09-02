@@ -3,20 +3,20 @@ import Link from "next/link";
 
 const collections = [
   {
-    title: "Material",
-    items: ["Woods", "Rattan", "Jati"],
+    title: "Lamp",
+    items: ["Hanging Lamps", "Lanterns", "Lamp Shades", "Standing Lamps", "Wall Lamp", "Table Lamp"],
   },
   {
-    title: "Lamp",
-    items: ["Hanging Lamps", "Standing Lamps", "Wall Lamp", "Table Lamp"],
+    title: "Table & Bed",
+    items: ["Coffee and Side Tables", "Baby Bed", "Headboard", "Cabinets"],
   },
   {
     title: "Chair",
     items: ["Dining Chairs", "Lounge Chairs", "Sofas and Benches", "Stools and Barstools"],
   },
   {
-    title: "Table",
-    items: ["Coffee and Side Tables"],
+    title: "Accessories",
+    items: ["Accessories", "Baskets", "Mirror", "Rugs"],
   },
 ];
 
