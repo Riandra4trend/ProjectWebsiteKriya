@@ -28,12 +28,12 @@ export default function Footer() {
                 Kriya
               </h5>
 
-              <p className="font-inter mt-2 text-sm text-GRAY-200 lg:mt-[52px]">
-                Email us: {contacts.email}
-              </p>
-              <p className="font-inter text-sm mt-2.5 text-GRAY-200">
-                Phone us: {contacts.whatsapp}
-              </p>
+              <pre className="font-inter mt-2 text-sm text-GRAY-200 lg:mt-[52px]">
+                {"Email us".padEnd(10)}: {contacts.email}
+              </pre>
+              <pre className="font-inter text-sm mt-2.5 text-GRAY-200">
+                {"Phone us".padEnd(9)}: {contacts.phoneNumber}
+              </pre>
             </div>
           </div>
 
