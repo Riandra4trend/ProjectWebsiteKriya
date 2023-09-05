@@ -84,16 +84,18 @@ export default function Navbar() {
           className="w-full h-full fixed top-0 left-0 z-20"
         />
         <div className="hidden top-0 left-0 z-[35] relative bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
-          <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+          <Link href="/">
+            <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+          </Link>
 
-          <ul className="flex gap-10 items-center xl:gap-20">
+          <ul className="flex gap-10 items-center pt-1 xl:gap-20">
             {navigations.map((nav, index) =>
               nav.type === "LINK" ? (
                 <Link
                   key={index}
                   href={nav.link}
                   onClick={nav.action}
-                  className="font-prata text-white hover:text-CREAM-400 text-sm"
+                  className="font-prata text-white hover:text-CREAM-400 text-sm font-bold"
                 >
                   {nav.title}
                 </Link>
@@ -101,24 +103,23 @@ export default function Navbar() {
                 <button
                   key={index}
                   onClick={nav.action}
-                  className="font-prata text-white hover:text-CREAM-400 text-sm"
+                  className="font-prata text-white hover:text-CREAM-400 text-sm font-bold"
                 >
                   {nav.title}
                 </button>
               )
             )}
-            {/* Bener ga ini rap */}
             <div>
               {session?.user.email ? (
                 <div
-                  className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm"
+                  className="cursor-pointer font-prata bg-white rounded-2xl px-4 pb-1 pt-1.5 hover:bg-CREAM-400 text-sm"
                   onClick={handleLogout}
                 >
                   Logout
                 </div>
               ) : (
                 <Link href="/login">
-                  <div className="font-prata bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400 text-sm">
+                  <div className="font-prata bg-white rounded-2xl px-4 pb-1 pt-1.5 hover:bg-CREAM-400 text-sm">
                     Login
                   </div>
                 </Link>

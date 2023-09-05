@@ -22,31 +22,31 @@ export default function HeaderSection() {
 
       <div>
         <div className="relative">
-          <h1 className="font-prata text-white text-3xl drop-shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
+          <h1 className="font-prata font-bold tracking-[1px] text-white text-4xl drop-shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
             Welcome
           </h1>
-          <h1 className="font-prata absolute top-1 left-[1px] text-3xl -z-10 hidden lg:block">
+          <h1 className="font-prata font-bold tracking-[1px] absolute top-1 left-[1px] text-4xl -z-10 hidden lg:block">
             Welcome
           </h1>
         </div>
 
-        <div className="relative mt-6 lg:mt-5">
+        <div className="relative mt-6 lg:mt-4">
           <p className="text-white font-inter">
             Preserving heritage, only serve the best.
           </p>
-          <p className="absolute top-1 left-[1px] -z-10 font-inter hidden lg:block">
+          {/* <p className="absolute top-1 left-[1px] -z-10 font-inter hidden lg:block">
             Preserving heritage, only serve the best.
-          </p>
+          </p> */}
         </div>
 
         <Link
-          href="/"
-          className="mt-7 bg-black rounded-[10px] px-5 py-3 hidden w-fit md:block lg:mt-6"
+          href="/collections/hanging%20lamps"
+          className="mt-7 bg-black hover:bg-[#333] rounded-[10px] px-5 py-3 hidden w-fit md:block lg:mt-6"
         >
           <p className="text-white font-inter text-sm">Shop Now</p>
         </Link>
 
-        <div className="mt-4 rounded-[20px] bg-[rgba(0,0,0,0.35)] p-4 w-full md:text-justify md:mt-[105px] md:py-6 md:px-7 lg:w-[68.8vw] lg:-ml-6 lg:mt-11">
+        <div className="mt-4 rounded-[20px] bg-[rgba(0,0,0,0.35)] p-4 w-full md:text-justify md:mt-[105px] md:py-6 md:px-7 lg:w-[68.8vw] lg:mt-11">
           <p className="text-white font-inconsolata text-xl font-light backdrop-blur-[2px] hidden md:block lg:text-2xl">
             Welcome to Kriya, the epitome of inspiration for the exquisite
             beauty of Indonesia&apos;s rich local culture. Immerse yourself in
@@ -72,7 +72,9 @@ export default function HeaderSection() {
 
         <div className="w-full hidden justify-center lg:flex">
           <div className="flex mt-[85px] w-[71.3vw] min-w-[880px]">
-            <div className="flex-auto flex flex-col items-center pt-3 bg-[#8F8F8F] opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-3 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
+              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+
               <div className="w-[5.5vw] h-auto aspect-[80/115] relative">
                 <Image src={DoorLockIcon} fill={true} alt="" />
               </div>
@@ -85,7 +87,9 @@ export default function HeaderSection() {
               </p>
             </div>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6">
+              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+
               <div className="w-[7.9vw] h-auto aspect-[114/115] relative">
                 <Image src={ToolsIcon} fill={true} alt="" />
               </div>
@@ -98,7 +102,9 @@ export default function HeaderSection() {
               </p>
             </div>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-[#8F8F8F] opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-5 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
+              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+
               <div className="w-[11vw] h-auto aspect-[159/113] relative">
                 <Image src={TruckIcon} fill={true} alt="" />
               </div>
@@ -111,7 +117,9 @@ export default function HeaderSection() {
               </p>
             </div>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 opacity-50 px-4 pb-6">
+            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6">
+              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+
               <div className="w-[8.1vw] h-auto aspect-square relative">
                 <Image src={CoinIcon} fill={true} alt="" />
               </div>
