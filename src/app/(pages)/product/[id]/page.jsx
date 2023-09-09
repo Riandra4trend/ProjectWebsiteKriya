@@ -1,11 +1,24 @@
 import Image from "next/image";
 
-import product from "@/constants/dummy/product.json";
-
 // Component imports
 import ProductInfo from "../components/ProductInfo";
 
-export default function ProductPage() {
+export default async function ProductPage({ params }) {
+  const getProduct = async () => {
+    try {
+      const products = await prisma.products.findUnique({
+        where: {
+          id: params.id,
+        },
+      });
+
+      return products;
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  const product = await getProduct();
+
   return (
     <main className="bg-GRAY-200 px-[58px] py-10">
       <div className="w-full h-auto aspect-square relative bg-purple-200"></div>

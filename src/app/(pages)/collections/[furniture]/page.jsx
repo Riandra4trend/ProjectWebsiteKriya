@@ -4,6 +4,7 @@ import clsx from "clsx";
 // Component imports
 import Slideshow from "@/components/Slideshow";
 import { prisma } from "@/lib/prisma";
+import { redirect } from "next/navigation";
 
 export default async function CollectionsPage({ params }) {
   const getProducts = async () => {
@@ -70,6 +71,7 @@ export default async function CollectionsPage({ params }) {
                       >
                         <Image
                           className="scale-110 hover:scale-100 transition-all duration-200"
+                          onClick={redirect(`/product/${product.id}`)}
                           src={product.image[0]}
                           fill={true}
                           alt="Product Image"
