@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import clsx from "clsx";
 
 // Component imports
@@ -60,33 +61,34 @@ export default async function CollectionsPage({ params }) {
               >
                 {products.slice(3 * idx, 3 * idx + 3).map((product, idx) => (
                   <li key={idx}>
-                    <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
-                      <div
-                        className={clsx(
-                          "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
-                          product.image.length > 1
-                            ? "group-hover:-translate-x-full"
-                            : ""
-                        )}
-                      >
-                        <Image
-                          className="scale-110 hover:scale-100 transition-all duration-200"
-                          onClick={redirect(`/product/${product.id}`)}
-                          src={product.image[0]}
-                          fill={true}
-                          alt="Product Image"
-                        />
-                      </div>
-                      {product.image.length > 1 && (
-                        <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                    <Link href={`/product/${product.id}`}>
+                      <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                        <div
+                          className={clsx(
+                            "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                            product.image.length > 1
+                              ? "group-hover:-translate-x-full"
+                              : ""
+                          )}
+                        >
                           <Image
-                            src={product.image[1]}
+                            className="scale-110 hover:scale-100 transition-all duration-200"
+                            src={product.image[0]}
                             fill={true}
                             alt="Product Image"
                           />
                         </div>
-                      )}
-                    </div>
+                        {product.image.length > 1 && (
+                          <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                            <Image
+                              src={product.image[1]}
+                              fill={true}
+                              alt="Product Image"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </Link>
                     <h5 className="font-inter font-semibold w-full text-lg mt-5">
                       $ {product.price}
                     </h5>
