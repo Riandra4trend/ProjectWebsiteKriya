@@ -10,6 +10,7 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
+// Data imports
 import contacts from "@/constants/contacts.json";
 
 //! Tablet still unresponsive

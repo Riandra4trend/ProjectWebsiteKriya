@@ -8,6 +8,7 @@ import { useSession, signOut } from "next-auth/react";
 
 // Component imports
 import CollectionDropdown from "./CollectionDropdown";
+import MobileCollection from "./MobileCollection";
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -21,6 +22,9 @@ import MailLogo from "@/assets/icons/mail.svg";
 import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
+
+// Data imports
+import contacts from "@/constants/contacts.json";
 
 const navigations = [
   {
@@ -60,6 +64,8 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
   const [showCollection, setShowCollection] = useState(false);
 
+  const [collectionMobileFlow, setCollectionMobileFlow] = useState(0);
+
   navigations.forEach((nav) => (nav.action = () => setShowCollection(false)));
   navigations[1].action = () => setShowCollection(!showCollection);
 
@@ -71,6 +77,12 @@ export default function Navbar() {
   };
 
   const handleEnter = () => router.push(`/collections/${query}`);
+
+  // Close sidebar on mobile
+  const closeMobileSidebar = () => {
+    setMobileShow(false)
+    setCollectionMobileFlow(0)
+  }
 
   return (
     <div className="w-full relative">
@@ -170,16 +182,22 @@ export default function Navbar() {
           className="fixed h-full z-[70] overflow-auto transition-transform top-0 left-0 w-full bg-BLUE-400 pt-5"
         >
           <div className="flex justify-between items-center pl-[38px] pr-[33px] md:px-12">
-            <div className="flex items-center gap-4">
-              <Image src={KriyaLogo} width={54} height={54} alt="logo" />
-              <h2 className="font-poppins text-3xl text-white font-semibold">
-                Kriya
-              </h2>
-            </div>
+            <Link
+              className="block"
+              href="/"
+              onClick={closeMobileSidebar}
+            >
+              <div className="flex items-center gap-4">
+                <Image src={KriyaLogo} width={54} height={54} alt="logo" />
+                <h2 className="font-poppins text-3xl text-white font-semibold">
+                  Kriya
+                </h2>
+              </div>
+            </Link>
 
             <button
               className="border border-white px-2 py-0.5"
-              onClick={() => setMobileShow(false)}
+              onClick={closeMobileSidebar}
             >
               <h5 className="font-inconsolata text-white text-3xl">X</h5>
             </button>
@@ -187,61 +205,96 @@ export default function Navbar() {
 
           <div className="w-full h-[1px] bg-white mt-2.5" />
 
-          <ul className="pt-10 pb-14 pl-[38px] pr-[33px] md:px-12">
-            {navigations.map((nav, idx) => (
+          <div className="w-full overflow-hidden flex">
+            <ul
+              style={{
+                transform:
+                  collectionMobileFlow === 0
+                    ? "translateX(0)"
+                    : "translateX(-100%)",
+              }}
+              className="w-full shrink-0 pt-10 pb-14 pl-[38px] pr-[33px] md:px-12"
+            >
+              {navigations.map((nav, idx) =>
+                nav.type === "LINK" ? (
+                  <Link
+                    key={idx}
+                    href={nav.link}
+                    className="flex items-center justify-between first:mt-0 mt-10 md:mt-16"
+                    onClick={closeMobileSidebar}
+                  >
+                    <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                      {nav.title}
+                    </p>
+                    <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                      <Image src={ArrowRight} fill={true} alt="home" />
+                    </div>
+                  </Link>
+                ) : (
+                  <button
+                    key={idx}
+                    className="flex w-full items-center justify-between first:mt-0 mt-10 md:mt-16"
+                    onClick={() => setCollectionMobileFlow(1)}
+                  >
+                    <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                      {nav.title}
+                    </p>
+                    <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                      <Image src={ArrowRight} fill={true} alt="home" />
+                    </div>
+                  </button>
+                )
+              )}
+
               <Link
-                key={idx}
-                href={nav.link}
-                className="flex items-center justify-between first:mt-0 mt-10 md:mt-16"
-                onClick={() => setMobileShow(false)}
+                href="/register"
+                className="flex items-center justify-between mt-10 md:mt-16"
+                onClick={closeMobileSidebar}
               >
                 <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                  {nav.title}
+                  Register
                 </p>
                 <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                  <Image src={ArrowRight} fill={true} alt="home" />
+                  <Image src={ArrowRight} fill={true} alt="register" />
                 </div>
               </Link>
-            ))}
+              <Link
+                href="/login"
+                className="flex items-center justify-between mt-10 md:mt-16"
+                onClick={closeMobileSidebar}
+              >
+                <p className="text-white font-poppins font-light text-xl md:text-4xl">
+                  Login
+                </p>
+                <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
+                  <Image src={ArrowRight} fill={true} alt="login" />
+                </div>
+              </Link>
+            </ul>
 
-            <Link
-              href="/register"
-              className="flex items-center justify-between mt-10 md:mt-16"
-              onClick={() => setMobileShow(false)}
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Register
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="register" />
-              </div>
-            </Link>
-            <Link
-              href="/login"
-              className="flex items-center justify-between mt-10 md:mt-16"
-              onClick={() => setMobileShow(false)}
-            >
-              <p className="text-white font-poppins font-light text-xl md:text-4xl">
-                Login
-              </p>
-              <div className="w-2.5 h-[18px] relative md:w-6 md:h-[31px]">
-                <Image src={ArrowRight} fill={true} alt="login" />
-              </div>
-            </Link>
-          </ul>
+            <div className="w-full shrink-0">
+              <MobileCollection
+                flow={collectionMobileFlow}
+                changeFlow={(num) => setCollectionMobileFlow(num)}
+                handleClose={closeMobileSidebar}
+              />
+            </div>
+          </div>
 
           <div className="w-full h-[1px] bg-white" />
 
           <div className="pt-7 pb-5 pl-[38px] pr-[33px] md:px-12">
             <p className="font-inter text-sm text-white">
-              Email us : Kriyaid@gmail.com
+              Email us : {contacts.email}
             </p>
             <p className="mt-2.5 font-inter text-sm text-white">
-              Phone us : +221029328
+              Phone us : {contacts.phoneNumber}
             </p>
 
             <ul className="flex items-center mt-6 gap-2.5">
-              <Image src={MailLogo} width={30} height={30} alt="mail" />
+              <Link href="/contact" onClick={closeMobileSidebar}>
+                <Image src={MailLogo} width={30} height={30} alt="mail" />
+              </Link>
               <Image src={FacebookLogo} width={27} height={27} alt="facebook" />
               <Image
                 src={InstagramLogo}
@@ -260,14 +313,16 @@ export default function Navbar() {
           </div>
         </button>
 
-        <div className="flex items-center gap-1 md:gap-2">
-          <div className="w-[30px] h-[30px] relative md:w-[46px] md:h-[46px]">
-            <Image src={KriyaLogo} fill={true} alt="logo" />
+        <Link href="/" onClick={closeMobileSidebar}>
+          <div className="flex items-center gap-1 md:gap-2">
+            <div className="w-[30px] h-[30px] relative md:w-[46px] md:h-[46px]">
+              <Image src={KriyaLogo} fill={true} alt="logo" />
+            </div>
+            <h2 className="font-poppins font-semibold text-2xl text-white md:text-[40px]">
+              Kriya
+            </h2>
           </div>
-          <h2 className="font-poppins font-semibold text-2xl text-white md:text-[40px]">
-            Kriya
-          </h2>
-        </div>
+        </Link>
 
         <div className="flex items-center gap-3 md:gap-7">
           <button className="mt-0.5">

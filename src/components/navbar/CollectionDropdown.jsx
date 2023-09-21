@@ -1,24 +1,7 @@
-import { Ultra } from "next/font/google";
 import Link from "next/link";
 
-const collections = [
-  {
-    title: "Lamp",
-    items: ["Hanging Lamps", "Lanterns", "Lamp Shades", "Standing Lamps", "Wall Lamp", "Table Lamp"],
-  },
-  {
-    title: "Table & Bed",
-    items: ["Coffee and Side Tables", "Baby Bed", "Headboard", "Cabinets"],
-  },
-  {
-    title: "Chair",
-    items: ["Dining Chairs", "Lounge Chairs", "Sofas and Benches", "Stools and Barstools"],
-  },
-  {
-    title: "Accessories",
-    items: ["Accessories", "Baskets", "Mirror", "Rugs"],
-  },
-];
+// Data imports
+import collections from "./constants/collections.json"
 
 export default function CollectionDropdown({ navigateAction }) {
   return (

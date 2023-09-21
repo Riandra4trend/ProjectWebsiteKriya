@@ -2,7 +2,7 @@ import "./globals.css";
 import { Inconsolata, Inter, Poppins, Prata } from "next/font/google";
 
 // Component imports
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/Footer";
 import Sidebar from "@/components/Sidebar";
 import LoginPopup from "@/components/LoginPopup";
