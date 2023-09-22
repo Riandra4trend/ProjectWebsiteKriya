@@ -10,7 +10,7 @@ export default function ContactForm() {
   const handleSubmit = () => null;
 
   return (
-    <form className="w-full" onSubmit={(e) => e.preventDefault()}>
+    <form className="w-full" onSubmit={(e) => e.preventDefault()} id="email-section">
       <h2 className="capitalize font-inter text-xl font-semibold">
         Drop Us A Line
       </h2>
@@ -47,7 +47,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="w-full rounded-[10px] font-inter text-sm pt-3 pb-2 mt-7 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+        className="w-full rounded-[10px] font-inter text-sm pt-3 pb-2 mt-7 border-black border-2 hover:bg-BLUE-400 hover:bg-opacity-10"
       >
         Submit
       </button>
