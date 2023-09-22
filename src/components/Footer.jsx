@@ -47,7 +47,7 @@ export default function Footer() {
             </p>
 
             <Link
-              href="/"
+              href="/contact"
               className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-7"
             >
               <p className="font-inter text-sm">Name</p>
@@ -56,7 +56,7 @@ export default function Footer() {
               </div>
             </Link>
             <Link
-              href="/"
+              href="/contact"
               className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-5"
             >
               <p className="font-inter text-sm">Enter your email</p>
@@ -77,10 +77,13 @@ export default function Footer() {
               <Link href="/about" className="font-inter mt-4 text-white">
                 About us
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
+              <Link
+                href="/collections/hanging%20lamps"
+                className="font-inter mt-3.5 text-white"
+              >
                 Our product
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
+              <Link href="/contact" className="font-inter mt-3.5 text-white">
                 FAQ
               </Link>
             </ul>
@@ -92,20 +95,20 @@ export default function Footer() {
             </h5>
             <div className="w-full h-[1px] bg-white mt-2" />
             <ul className="flex flex-col">
-              <Link href="/" className="font-inter mt-4 text-white">
-                Design your own furniture
+              <Link href="/services/quality-control" className="font-inter mt-4 text-white">
+                Quality Control
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Payments & shipping
+              <Link href="/services/own-design" className="font-inter mt-3.5 text-white">
+                Own Design
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Privacy & policy
+              <Link href="/services/shipping" className="font-inter mt-3.5 text-white">
+                Shipping
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Quality control
+              <Link href="/services/prototyping" className="font-inter mt-3.5 text-white">
+                Prototyping
               </Link>
-              <Link href="/contact" className="font-inter mt-3.5 text-white">
-                Contact
+              <Link href="/services/best-pricing" className="font-inter mt-3.5 text-white">
+                Best Pricing
               </Link>
             </ul>
           </div>
@@ -116,23 +119,29 @@ export default function Footer() {
             </h5>
             <div className="w-full h-[1px] bg-white mt-2" />
             <ul className="flex flex-col">
-              <Link href="/" className="font-inter mt-4 text-white">
-                Woods material
-              </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Rattan material
-              </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Teak material
-              </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
+              <Link
+                href="/collections/hanging%20lamps"
+                className="font-inter mt-4 text-white"
+              >
                 Lamp
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
-                Table
+              <Link
+                href="/collections/coffee%20and%20side%20tables"
+                className="font-inter mt-3.5 text-white"
+              >
+                Table & Bed
               </Link>
-              <Link href="/" className="font-inter mt-3.5 text-white">
+              <Link
+                href="/collections/dining%20chairs"
+                className="font-inter mt-3.5 text-white"
+              >
                 Chair
+              </Link>
+              <Link
+                href="/collections/accessories"
+                className="font-inter mt-3.5 text-white"
+              >
+                Accessories
               </Link>
             </ul>
           </div>
@@ -189,9 +198,11 @@ export default function Footer() {
           2023 Kriya. All rights reserved.
         </p>
 
-        <p className="font-inter text-xl text-white font-medium order-2 mt-3.5 lg:mt-0 lg:order-3">
-          [Gambar license disini]
-        </p>
+        <Link href="/certificates" className="lg:order-3">
+          <p className="font-inter text-xl text-white font-medium order-2 mt-3.5 lg:mt-0">
+            Certificates
+          </p>
+        </Link>
       </div>
     </footer>
   );
