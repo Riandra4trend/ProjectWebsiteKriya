@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -36,10 +36,11 @@ export default function ContactPage() {
             </p>
           </li>
         </Link>
-        <button className="group"
+        <button
+          className="group"
           onClick={() => {
-            const el = document.getElementById("email-section")
-            el.scrollIntoView()
+            const el = document.getElementById("email-section");
+            el.scrollIntoView();
           }}
         >
           <li className="flex gap-4 items-center -ml-1">
