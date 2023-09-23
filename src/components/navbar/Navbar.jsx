@@ -95,7 +95,7 @@ export default function Navbar() {
           }}
           className="w-full h-full fixed top-0 left-0 z-20"
         />
-        <div className="hidden top-0 left-0 z-[35] relative bg-BLUE-400 items-center justify-between w-full pl-[99px] pr-[51px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
+        <div className="hidden top-0 left-0 z-[35] relative bg-BLUE-400 items-center justify-between w-full pl-[59px] pr-[31px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
           <Link href="/">
             <Image src={KriyaLogo} width={54} height={54} alt="logo" />
           </Link>
@@ -107,7 +107,7 @@ export default function Navbar() {
                   key={index}
                   href={nav.link}
                   onClick={nav.action}
-                  className="font-prata text-white hover:text-CREAM-400 text-sm font-bold"
+                  className="font-poppins text-white hover:text-CREAM-400"
                 >
                   {nav.title}
                 </Link>
@@ -115,7 +115,7 @@ export default function Navbar() {
                 <button
                   key={index}
                   onClick={nav.action}
-                  className="font-prata text-white hover:text-CREAM-400 text-sm font-bold"
+                  className="font-poppins text-white hover:text-CREAM-400"
                 >
                   {nav.title}
                 </button>
@@ -124,14 +124,14 @@ export default function Navbar() {
             <div>
               {session?.user.email ? (
                 <div
-                  className="cursor-pointer font-prata bg-white rounded-2xl px-4 pb-1 pt-1.5 hover:bg-CREAM-400 text-sm"
+                  className="cursor-pointer font-poppins bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400"
                   onClick={handleLogout}
                 >
                   Logout
                 </div>
               ) : (
                 <Link href="/login">
-                  <div className="font-prata bg-white rounded-2xl px-4 pb-1 pt-1.5 hover:bg-CREAM-400 text-sm">
+                  <div className="font-poppins bg-white rounded-2xl px-4 py-1 hover:bg-CREAM-400">
                     Login
                   </div>
                 </Link>
@@ -326,11 +326,16 @@ export default function Navbar() {
               <Image src={MagnifyWhite} fill={true} alt="search" />
             </div>
           </button>
-          <button>
+
+          <Link
+            className="block"
+            href="/collections/hanging%20lamps"
+            onClick={closeMobileSidebar}
+          >
             <div className="w-6 h-6 relative md:w-9 md:h-9">
               <Image src={ShoppingBag} fill={true} alt="cart" />
             </div>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

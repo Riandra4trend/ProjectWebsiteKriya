@@ -200,22 +200,22 @@ export default function Footer() {
           </Link>
         </ul>
 
-        <p className="font-inter text-sm text-white order-3 w-full mt-2.5 text-center lg:mt-0 lg:w-fit lg:order-2">
+        <p className="font-inter text-sm text-white order-3 w-full mt-4 text-center lg:mt-0 lg:w-fit lg:order-2">
           2023 Kriya. All rights reserved.
         </p>
 
         <Link href="/certificates" className="lg:order-3">
-          <div className="flex items-center gap-2">
-            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+          <div className="flex items-center gap-2 mt-4 lg:gap-2 lg:mt-0">
+            <div className="relative w-[26px] h-auto aspect-square z-10 overflow-hidden rounded-md lg:w-[36px]">
               <Image src={Cert1} fill={true} alt="certificate" />
             </div>
-            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+            <div className="relative w-[26px] h-auto aspect-square z-10 overflow-hidden rounded-md lg:w-[36px]">
               <Image src={Cert2} fill={true} alt="certificate" />
             </div>
-            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+            <div className="relative w-[26px] h-auto aspect-square z-10 overflow-hidden rounded-md lg:w-[36px]">
               <Image src={Cert3} fill={true} alt="certificate" />
             </div>
-            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+            <div className="relative w-[26px] h-auto aspect-square z-10 overflow-hidden rounded-md lg:w-[36px]">
               <Image src={Cert4} fill={true} alt="certificate" />
             </div>
           </div>

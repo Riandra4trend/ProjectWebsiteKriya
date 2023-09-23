@@ -50,7 +50,7 @@ export default function LoginPopup() {
               </div>
               <button
                 onClick={() => setShow(false)}
-                className="w-[33px] h-[40px] border border-white text-white font-inconsolata text-3xl"
+                className="w-[33px] h-[40px] border border-white text-white font-inconsolata text-3xl hover:bg-white hover:bg-opacity-20"
               >
                 X
               </button>
