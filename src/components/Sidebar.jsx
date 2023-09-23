@@ -57,10 +57,10 @@ export default function Sidebar() {
         className="w-full h-full fixed top-0 left-0 z-[60]"
       />
 
-      <div className="fixed right-0 bottom-20 z-[70] flex flex-col items-end gap-3">
+      <div className="fixed right-0 bottom-20 z-[100] flex flex-col items-end gap-3">
         <div
           style={{ transform: chatOpen ? "translateX(0)" : "translateX(100%)" }}
-          className="absolute right-0 bottom-0 w-[373px] h-[611px] z-[70] transition-all duration-500 rounded-l-[10px] pl-0.5"
+          className="absolute right-0 -bottom-10 w-[373px] h-[611px] z-[100] transition-all duration-500 rounded-l-[10px] pl-0.5 lg:bottom-0"
         >
           {/* <UserChat /> */}
           <AdminChat />
@@ -74,35 +74,35 @@ export default function Sidebar() {
           onMouseLeave={() => setContactOpen(false)}
         >
           <Link href="/contact">
-            <li className="w-full flex items-center gap-4">
+            <li className="w-full flex items-center gap-4 group">
               <div className="w-[30px] h-[30px] relative">
                 <Image src={MailLogo} fill={true} alt="Mail Logo" />
               </div>
-              <p className="text-white font-inter">E-Mail</p>
+              <p className="text-white font-inter group-hover:text-[#1877F2]">E-Mail</p>
             </li>
           </Link>
           <Link href={contacts.whatsapp} target="_blank">
-            <li className="w-full flex items-center gap-4">
+            <li className="w-full flex items-center gap-4 group">
               <div className="w-[30px] h-[30px] relative">
                 <Image src={WhatsappLogo} fill={true} alt="WhatsApp Logo" />
               </div>
-              <p className="text-white font-inter">WhatsApp</p>
+              <p className="text-white font-inter group-hover:text-[#25D366]">WhatsApp</p>
             </li>
           </Link>
           <Link href={contacts.facebook} target="_blank">
-            <li className="w-full flex items-center gap-4">
+            <li className="w-full flex items-center gap-4 group">
               <div className="w-[30px] h-[30px] relative">
                 <Image src={FacebookLogo} fill={true} alt="Facebook Logo" />
               </div>
-              <p className="text-white font-inter">Facebook</p>
+              <p className="text-white font-inter group-hover:text-[#1877F2]">Facebook</p>
             </li>
           </Link>
           <Link href={contacts.instagram} target="_blank">
-            <li className="w-full flex items-center gap-4">
+            <li className="w-full flex items-center gap-4 group">
               <div className="w-[30px] h-[30px] relative">
                 <Image src={InstagramLogo} fill={true} alt="Mail Logo" />
               </div>
-              <p className="text-white font-inter">Instagram</p>
+              <p className="text-white font-inter group-hover:text-[#5851DB]">Instagram</p>
             </li>
           </Link>
         </ul>

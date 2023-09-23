@@ -21,7 +21,7 @@ export default function MobileCollection({ flow, changeFlow, handleClose }) {
 
   return (
     <div
-      className="overflow-hidden w-full"
+      className="overflow-hidden w-full transition-transform"
       style={{
         transform: flow >= 1 ? "translateX(-100%)" : "translateX(0)",
       }}
@@ -41,9 +41,9 @@ export default function MobileCollection({ flow, changeFlow, handleClose }) {
       <div className="w-full flex overflow-hidden">
         <ul
           style={{
-            transform: flow === 1 ? "translateX(0)" : "translateX(-100%)",
+            transform: flow <= 1 ? "translateX(0)" : "translateX(-100%)",
           }}
-          className="pb-14 pl-[38px] pr-[33px] shrink-0 w-full md:px-12"
+          className="pb-14 pl-[38px] pr-[33px] shrink-0 w-full transition-transform md:px-12"
         >
           {collections.map((nav, idx) => (
             <button
@@ -65,7 +65,7 @@ export default function MobileCollection({ flow, changeFlow, handleClose }) {
           style={{
             transform: flow === 2 ? "translateX(-100%)" : "translateX(0)",
           }}
-          className="pt-10 pb-14 pl-[38px] pr-[33px] shrink-0 w-full md:px-12"
+          className="pt-10 pb-14 pl-[38px] pr-[33px] shrink-0 w-full transition-transform md:px-12"
         >
           {collections.filter(col => col.title === colType)[0].items.map((nav, idx) => (
             <Link

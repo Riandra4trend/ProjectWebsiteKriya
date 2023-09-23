@@ -72,65 +72,73 @@ export default function HeaderSection() {
 
         <div className="w-full hidden justify-center lg:flex">
           <div className="flex mt-[85px] w-[71.3vw] min-w-[880px]">
-            <div className="flex-auto flex flex-col items-center pt-3 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
-              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+            <Link className="block flex-auto" href="/services/quality-control">
+              <div className="w-full h-full flex flex-col items-center pt-3 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
+                <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
 
-              <div className="w-[5.5vw] h-auto aspect-[80/115] relative">
-                <Image src={DoorLockIcon} fill={true} alt="" />
+                <div className="w-[5.5vw] h-auto aspect-[80/115] relative">
+                  <Image src={DoorLockIcon} fill={true} alt="" />
+                </div>
+                <h3 className="mt-6 text-white text-center text-2xl font-inter">
+                  Quality Control
+                </h3>
+                <p className="mt-5 text-white text-center text-sm font-inter">
+                  Quality Control (QC) plays a vital role in ensuring that
+                  products or services meet the desired standards.
+                </p>
               </div>
-              <h3 className="mt-6 text-white text-center text-2xl font-inter">
-                Quality Control
-              </h3>
-              <p className="mt-5 text-white text-center text-sm font-inter">
-                Quality Control (QC) plays a vital role in ensuring that
-                products or services meet the desired standards.
-              </p>
-            </div>
+            </Link>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6">
-              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+            <Link className="block flex-auto" href="/services/own-design">
+              <div className="w-full h-full flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6 pointer">
+                <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
 
-              <div className="w-[7.9vw] h-auto aspect-[114/115] relative">
-                <Image src={ToolsIcon} fill={true} alt="" />
+                <div className="w-[7.9vw] h-auto aspect-[114/115] relative">
+                  <Image src={ToolsIcon} fill={true} alt="" />
+                </div>
+                <h3 className="mt-4 text-white text-center text-2xl font-inter">
+                  Desain Your Own Furniture
+                </h3>
+                <p className="mt-3.5 text-white text-sm text-center font-inter">
+                  Quality Control (QC) plays a vital role in ensuring that
+                  products or services meet the desired standards.
+                </p>
               </div>
-              <h3 className="mt-4 text-white text-center text-2xl font-inter">
-                Desain Your Own Furniture
-              </h3>
-              <p className="mt-3.5 text-white text-sm text-center font-inter">
-                Quality Control (QC) plays a vital role in ensuring that
-                products or services meet the desired standards.
-              </p>
-            </div>
+            </Link>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
-              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+            <Link className="block flex-auto" href="/services/shipping">
+              <div className="w-full h-full flex flex-col items-center pt-5 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
+                <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
 
-              <div className="w-[11vw] h-auto aspect-[159/113] relative">
-                <Image src={TruckIcon} fill={true} alt="" />
+                <div className="w-[11vw] h-auto aspect-[159/113] relative">
+                  <Image src={TruckIcon} fill={true} alt="" />
+                </div>
+                <h3 className="mt-3 text-white text-center text-2xl font-inter">
+                  Payments & Shipping
+                </h3>
+                <p className="mt-4 text-white text-sm text-center font-inter">
+                  Quality Control (QC) plays a vital role in ensuring that
+                  products or services meet the desired standards.
+                </p>
               </div>
-              <h3 className="mt-3 text-white text-center text-2xl font-inter">
-                Payments & Shipping
-              </h3>
-              <p className="mt-4 text-white text-sm text-center font-inter">
-                Quality Control (QC) plays a vital role in ensuring that
-                products or services meet the desired standards.
-              </p>
-            </div>
+            </Link>
 
-            <div className="flex-auto flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6">
-              <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
+            <Link className="block flex-auto" href="/services/best-pricing">
+              <div className="w-full h-full flex flex-col items-center pt-5 bg-GRAY-600 bg-opacity-50 group relative px-4 pb-6">
+                <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
 
-              <div className="w-[8.1vw] h-auto aspect-square relative">
-                <Image src={CoinIcon} fill={true} alt="" />
+                <div className="w-[8.1vw] h-auto aspect-square relative">
+                  <Image src={CoinIcon} fill={true} alt="" />
+                </div>
+                <h3 className="mt-6 text-white text-center text-2xl font-inter">
+                  Best Pricing
+                </h3>
+                <p className="mt-2 text-white text-sm text-center font-inter">
+                  Quality Control (QC) plays a vital role in ensuring that
+                  products or services meet the desired standards.
+                </p>
               </div>
-              <h3 className="mt-6 text-white text-center text-2xl font-inter">
-                Best Pricing
-              </h3>
-              <p className="mt-2 text-white text-sm text-center font-inter">
-                Quality Control (QC) plays a vital role in ensuring that
-                products or services meet the desired standards.
-              </p>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

@@ -114,7 +114,7 @@ const About = () => {
 
               <div className="pb-5 px-8 md:px-0 text-white font-light">
                 <p className="pt-6 font-sans text-xl mx-auto">
-                  Founded in 2022, Sumatrattan is a sustainable furniture export
+                  Founded in 2022, Kriya is a sustainable furniture export
                   and manufacturing company based in Indonesia with presence in
                   the global home décor market.
                 </p>

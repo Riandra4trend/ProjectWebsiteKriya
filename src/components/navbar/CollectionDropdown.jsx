@@ -5,7 +5,7 @@ import collections from "./constants/collections.json"
 
 export default function CollectionDropdown({ navigateAction }) {
   return (
-    <div className="w-full bg-GRAY-200 px-[128px] flex justify-between py-10">
+    <div className="w-full bg-GRAY-200 px-[128px] flex justify-between py-10 border-b border-black">
       {collections.map((collection, idx) => (
         <ul key={idx}>
           <h3 className="font-inconsolata text-2xl font-bold">

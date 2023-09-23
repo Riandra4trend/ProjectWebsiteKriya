@@ -10,8 +10,14 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import InstagramLogo from "@/assets/icons/instagram.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
+import Cert1 from "@/assets/images/footer/cert_1.png";
+import Cert2 from "@/assets/images/footer/cert_2.jpg";
+import Cert3 from "@/assets/images/footer/cert_3.png";
+import Cert4 from "@/assets/images/footer/cert_4.png";
+
 // Data imports
 import contacts from "@/constants/contacts.json";
+import services from "@/constants/services.json";
 
 //! Tablet still unresponsive
 export default function Footer() {
@@ -48,7 +54,7 @@ export default function Footer() {
 
             <Link
               href="/contact"
-              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-7"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 hover:bg-GRAY-600 py-2 px-4 flex justify-between items-center mt-7"
             >
               <p className="font-inter text-sm">Name</p>
               <div className="w-[10px] h-[18px] relative">
@@ -57,7 +63,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/contact"
-              className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-5"
+              className="w-[227px] rounded-[10px] bg-GRAY-200 hover:bg-GRAY-600 py-2 px-4 flex justify-between items-center mt-5"
             >
               <p className="font-inter text-sm">Enter your email</p>
               <div className="w-[10px] h-[18px] relative">
@@ -74,16 +80,22 @@ export default function Footer() {
             </h5>
             <div className="w-full h-[1px] bg-white mt-2" />
             <ul className="flex flex-col">
-              <Link href="/about" className="font-inter mt-4 text-white">
+              <Link
+                href="/about"
+                className="font-inter mt-4 text-white hover:text-CREAM-400"
+              >
                 About us
               </Link>
               <Link
                 href="/collections/hanging%20lamps"
-                className="font-inter mt-3.5 text-white"
+                className="font-inter mt-3.5 text-white hover:text-CREAM-400"
               >
                 Our product
               </Link>
-              <Link href="/contact" className="font-inter mt-3.5 text-white">
+              <Link
+                href="/contact"
+                className="font-inter mt-3.5 text-white hover:text-CREAM-400"
+              >
                 FAQ
               </Link>
             </ul>
@@ -95,21 +107,15 @@ export default function Footer() {
             </h5>
             <div className="w-full h-[1px] bg-white mt-2" />
             <ul className="flex flex-col">
-              <Link href="/services/quality-control" className="font-inter mt-4 text-white">
-                Quality Control
-              </Link>
-              <Link href="/services/own-design" className="font-inter mt-3.5 text-white">
-                Own Design
-              </Link>
-              <Link href="/services/shipping" className="font-inter mt-3.5 text-white">
-                Shipping
-              </Link>
-              <Link href="/services/prototyping" className="font-inter mt-3.5 text-white">
-                Prototyping
-              </Link>
-              <Link href="/services/best-pricing" className="font-inter mt-3.5 text-white">
-                Best Pricing
-              </Link>
+              {services.map((item, idx) => (
+                <Link
+                  key={idx}
+                  href={item.link}
+                  className="font-inter mt-4 text-white hover:text-CREAM-400"
+                >
+                  {item.title}
+                </Link>
+              ))}
             </ul>
           </div>
 
@@ -121,25 +127,25 @@ export default function Footer() {
             <ul className="flex flex-col">
               <Link
                 href="/collections/hanging%20lamps"
-                className="font-inter mt-4 text-white"
+                className="font-inter mt-4 text-white hover:text-CREAM-400"
               >
                 Lamp
               </Link>
               <Link
                 href="/collections/coffee%20and%20side%20tables"
-                className="font-inter mt-3.5 text-white"
+                className="font-inter mt-3.5 text-white hover:text-CREAM-400"
               >
                 Table & Bed
               </Link>
               <Link
                 href="/collections/dining%20chairs"
-                className="font-inter mt-3.5 text-white"
+                className="font-inter mt-3.5 text-white hover:text-CREAM-400"
               >
                 Chair
               </Link>
               <Link
                 href="/collections/accessories"
-                className="font-inter mt-3.5 text-white"
+                className="font-inter mt-3.5 text-white hover:text-CREAM-400"
               >
                 Accessories
               </Link>
@@ -155,7 +161,7 @@ export default function Footer() {
             </p>
 
             <Link
-              href="/"
+              href="/contact"
               className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-[18px] lg:mt-7"
             >
               <p className="font-inter text-sm">Name</p>
@@ -164,7 +170,7 @@ export default function Footer() {
               </div>
             </Link>
             <Link
-              href="/"
+              href="/contact"
               className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-3.5 lg:mt-5"
             >
               <p className="font-inter text-sm">Enter your email</p>
@@ -199,9 +205,20 @@ export default function Footer() {
         </p>
 
         <Link href="/certificates" className="lg:order-3">
-          <p className="font-inter text-xl text-white font-medium order-2 mt-3.5 lg:mt-0">
-            Certificates
-          </p>
+          <div className="flex items-center gap-2">
+            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+              <Image src={Cert1} fill={true} alt="certificate" />
+            </div>
+            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+              <Image src={Cert2} fill={true} alt="certificate" />
+            </div>
+            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+              <Image src={Cert3} fill={true} alt="certificate" />
+            </div>
+            <div className="relative w-[36px] h-auto aspect-square z-10 overflow-hidden rounded-md">
+              <Image src={Cert4} fill={true} alt="certificate" />
+            </div>
+          </div>
         </Link>
       </div>
     </footer>

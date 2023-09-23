@@ -1,13 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
+import { prisma } from "@/lib/prisma";
 
 // Component imports
 import Slideshow from "@/components/Slideshow";
-import { prisma } from "@/lib/prisma";
-import { redirect } from "next/navigation";
+import Description from "./components/Description";
 
 export default async function CollectionsPage({ params }) {
+  const collectionData = {
+    imageURL: "",
+    collectionName: decodeURIComponent(params.furniture).toUpperCase(),
+    collectionTitle:
+      "Introducing the 'Artisan Glow' Collection by Kriya: Aesthetic, Simple, and High-Quality Lighting",
+    collectionDescription:
+      "Illuminate your surroundings with the captivating 'Artisan Glow' collection, brought to you by Kriya, a renowned artisanal company. Our exclusive range of lighting fixtures embodies the perfectfusion of aesthetics, simplicity, and uncompromising quality.",
+  };
+
   const getProducts = async () => {
     try {
       const decoded = decodeURIComponent(params.furniture);
@@ -47,6 +56,8 @@ export default async function CollectionsPage({ params }) {
 
   return (
     <main>
+      <Description {...collectionData} />
+
       <section className="bg-GRAY-200 w-full pt-3 pb-8 md:pt-5 md:pb-[46px] lg:pt-10 lg:pb-[60px] xl:pb-[75px] xl:pt-[80px]">
         <h3 className="font-inter text-xl font-bold w-full text-center">
           All Collections

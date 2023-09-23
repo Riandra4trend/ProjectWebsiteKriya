@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
       >
         <AuthContext>
           <ToasterContext />
-          <div className="relative overflow-hidden">
+          <div className="relative overflow-hidden mt-[104px] lg:mt-[92px]">
             <div className="fixed left-0 top-0 z-[80] w-full">
               <LoginPopup />
             </div>

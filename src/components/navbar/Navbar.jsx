@@ -80,12 +80,12 @@ export default function Navbar() {
 
   // Close sidebar on mobile
   const closeMobileSidebar = () => {
-    setMobileShow(false)
-    setCollectionMobileFlow(0)
-  }
+    setMobileShow(false);
+    setCollectionMobileFlow(0);
+  };
 
   return (
-    <div className="w-full relative">
+    <div className="w-full fixed top-0 z-[90]">
       {/* Desktop Navbar */}
       <div className="w-full relative">
         <div
@@ -139,7 +139,7 @@ export default function Navbar() {
             </div>
           </ul>
 
-          <div className="flex rounded-[10px] w-[179px] bg-CREAM-400 items-center px-2.5 py-1.5">
+          <div className="flex rounded-[24px] w-[219px] bg-CREAM-400 items-center px-2.5 py-1.5">
             <label
               htmlFor="navbar-search"
               className="block w-[18px] h-[19px] shrink-0 mr-2.5"
@@ -182,11 +182,7 @@ export default function Navbar() {
           className="fixed h-full z-[70] overflow-auto transition-transform top-0 left-0 w-full bg-BLUE-400 pt-5"
         >
           <div className="flex justify-between items-center pl-[38px] pr-[33px] md:px-12">
-            <Link
-              className="block"
-              href="/"
-              onClick={closeMobileSidebar}
-            >
+            <Link className="block" href="/" onClick={closeMobileSidebar}>
               <div className="flex items-center gap-4">
                 <Image src={KriyaLogo} width={54} height={54} alt="logo" />
                 <h2 className="font-poppins text-3xl text-white font-semibold">
@@ -213,7 +209,7 @@ export default function Navbar() {
                     ? "translateX(0)"
                     : "translateX(-100%)",
               }}
-              className="w-full shrink-0 pt-10 pb-14 pl-[38px] pr-[33px] md:px-12"
+              className="w-full shrink-0 pt-10 pb-14 pl-[38px] pr-[33px] transition-transform md:px-12"
             >
               {navigations.map((nav, idx) =>
                 nav.type === "LINK" ? (

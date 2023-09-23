@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import clsx from "clsx";
 
 export default function NewArrivalsSection({ products }) {
   return (
@@ -9,9 +11,34 @@ export default function NewArrivalsSection({ products }) {
       <ul className="w-full flex overflow-auto px-[30px] gap-4 mt-5 md:px-[60px] lg:gap-5 lg:px-0 lg:justify-center xl:gap-7">
         {products?.slice(0, 3).map((product, idx) => (
           <li key={idx}>
-            <div className="w-[77.7vw] h-auto aspect-[380/315] relative md:w-[39.9vw] lg:w-[26.3vw]">
-              <Image src={product.image[0]} fill={true} alt="product 1" />
-            </div>
+            <Link href={`/product/${product.id}`}>
+              <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                <div
+                  className={clsx(
+                    "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                    product.image.length > 1
+                      ? "group-hover:-translate-x-full"
+                      : ""
+                  )}
+                >
+                  <Image
+                    className="scale-110 hover:scale-100 transition-all duration-200"
+                    src={product.image[0]}
+                    fill={true}
+                    alt="Product Image"
+                  />
+                </div>
+                {product.image.length > 1 && (
+                  <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                    <Image
+                      src={product.image[1]}
+                      fill={true}
+                      alt="Product Image"
+                    />
+                  </div>
+                )}
+              </div>
+            </Link>
             <h5 className="font-inter font-semibold mt-5 w-full text-center">
               {product.name}
             </h5>
@@ -25,9 +52,34 @@ export default function NewArrivalsSection({ products }) {
       <ul className="w-full overflow-auto mt-3 flex px-[30px] gap-4 md:px-[60px] md:mt-[46px] lg:justify-center lg:px-0 lg:gap-5 lg:mt-[60px] xl:mt-[72px] xl:gap-7">
         {products?.slice(3, 6).map((product, idx) => (
           <li key={idx}>
-            <div className="w-[77.7vw] h-auto aspect-[380/315] relative md:w-[39.9vw] lg:w-[26.3vw]">
-              <Image src={product.image[0]} fill={true} alt="product 1" />
-            </div>
+            <Link href={`/product/${product.id}`}>
+              <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                <div
+                  className={clsx(
+                    "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                    product.image.length > 1
+                      ? "group-hover:-translate-x-full"
+                      : ""
+                  )}
+                >
+                  <Image
+                    className="scale-110 hover:scale-100 transition-all duration-200"
+                    src={product.image[0]}
+                    fill={true}
+                    alt="Product Image"
+                  />
+                </div>
+                {product.image.length > 1 && (
+                  <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                    <Image
+                      src={product.image[1]}
+                      fill={true}
+                      alt="Product Image"
+                    />
+                  </div>
+                )}
+              </div>
+            </Link>
             <h5 className="font-inter font-semibold mt-5 w-full text-center">
               {product.name}
             </h5>
@@ -41,9 +93,34 @@ export default function NewArrivalsSection({ products }) {
       <ul className="w-full overflow-auto mt-3 flex px-[30px] gap-4 md:px-[60px] md:mt-[46px] lg:justify-center lg:px-0 lg:gap-5 lg:mt-[60px] xl:mt-[72px] xl:gap-7">
         {products?.slice(6, 9).map((product, idx) => (
           <li key={idx}>
-            <div className="w-[77.7vw] h-auto aspect-[380/315] relative md:w-[39.9vw] lg:w-[26.3vw]">
-              <Image src={product.image[0]} fill={true} alt="product 1" />
-            </div>
+            <Link href={`/product/${product.id}`}>
+              <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                <div
+                  className={clsx(
+                    "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                    product.image.length > 1
+                      ? "group-hover:-translate-x-full"
+                      : ""
+                  )}
+                >
+                  <Image
+                    className="scale-110 hover:scale-100 transition-all duration-200"
+                    src={product.image[0]}
+                    fill={true}
+                    alt="Product Image"
+                  />
+                </div>
+                {product.image.length > 1 && (
+                  <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                    <Image
+                      src={product.image[1]}
+                      fill={true}
+                      alt="Product Image"
+                    />
+                  </div>
+                )}
+              </div>
+            </Link>
             <h5 className="font-inter font-semibold mt-5 w-full text-center">
               {product.name}
             </h5>
@@ -57,9 +134,34 @@ export default function NewArrivalsSection({ products }) {
       <ul className="w-full overflow-auto mt-3 flex px-[30px] gap-4 md:px-[60px] md:mt-[46px] lg:justify-center lg:px-0 lg:gap-5 lg:mt-[60px] xl:mt-[72px] xl:gap-7">
         {products?.slice(9, 12).map((product, idx) => (
           <li key={idx}>
-            <div className="w-[77.7vw] h-auto aspect-[380/315] relative md:w-[39.9vw] lg:w-[26.3vw]">
-              <Image src={product.image[0]} fill={true} alt="product 1" />
-            </div>
+            <Link href={`/product/${product.id}`}>
+              <div className="cursor-pointer flex group overflow-hidden w-[77.7vw] h-auto aspect-[380/315] md:w-[39.9vw] lg:w-[26.3vw]">
+                <div
+                  className={clsx(
+                    "w-[77.7vw] shrink-0 transition-transform duration-200 bg-purple-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]",
+                    product.image.length > 1
+                      ? "group-hover:-translate-x-full"
+                      : ""
+                  )}
+                >
+                  <Image
+                    className="scale-110 hover:scale-100 transition-all duration-200"
+                    src={product.image[0]}
+                    fill={true}
+                    alt="Product Image"
+                  />
+                </div>
+                {product.image.length > 1 && (
+                  <div className="w-[77.7vw] shrink-0 group-hover:-translate-x-full transition-transform duration-200 h-auto aspect-[380/315] relative z-10 md:w-[39.9vw] lg:w-[26.3vw]">
+                    <Image
+                      src={product.image[1]}
+                      fill={true}
+                      alt="Product Image"
+                    />
+                  </div>
+                )}
+              </div>
+            </Link>
             <h5 className="font-inter font-semibold mt-5 w-full text-center">
               {product.name}
             </h5>

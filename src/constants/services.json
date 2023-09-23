@@ -1,27 +1,32 @@
 [
   {
     "title": "Quality Control",
-    "description": "Unmatched quality is our top priority at Kriya. Our diligent Quality Control team thoroughly inspects every product to ensure high standards before reaching our customers. We are committed to providing the finest, durable, and functional furniture that delivers absolute satisfaction. With stringent Quality Control, you can have full confidence that every purchase at Kriya is a worthwhile long-term investment.",
+    "description": "At Kriya, quality is our top priority. In addition to pricing, we also provide Quality Control (QC) services once the goods have been manufactured by the supplier. This is to ensure that the quality of the products remains consistently high for the buyer. It's worth noting that QC is an optional service, and the associated costs are determined based on the pre-agreed order quantity.",
     "link": "/services/quality-control"
   },
   {
     "title": "Own Design",
-    "description": "We are delighted to offer custom prototype ordering service for our customers. At Kriya, we understand the importance of meeting the unique needs and visions of each customer. By ordering your own product prototype, you have the opportunity to see and experience the product firsthand before mass production. We work closely with you in every step of the process, from planning to development, to ensure a prototype that aligns with your desires and requirements. We are committed to providing a satisfying experience and ensuring that every product we produce meets your expectations.",
+    "description": "At Kriya, we take pride in giving you the freedom to determine your own design. We believe that every customer has a unique vision for their space. Therefore, we are delighted to assist in bringing your dream design to life.",
     "link": "/services/own-design"
   },
   {
     "title": "Shipping",
-    "description": "Unmatched quality is our top priority at Kriya. Our diligent Quality Control team thoroughly inspects every product to ensure high standards before reaching our customers. We are committed to providing the finest, durable, and functional furniture that delivers absolute satisfaction. With stringent Quality Control, you can have full confidence that every purchase at Kriya is a worthwhile long-term investment.",
+    "description": "At Kriya, we are pleased to handle all shipping matters for you. We understand that the shipping process can be complex and time-consuming. Therefore, we aim to provide convenience to our customers by offering comprehensive shipping services. It's important to note that these services are optional, as some buyers may already have their own forwarders handling shipping arrangements. However, not all buyers, particularly those in the retail sector, have established shipping agents.",
     "link": "/services/shipping"
   },
   {
     "title": "Prototyping",
-    "description": "We are delighted to offer custom prototype ordering service for our customers. At Kriya, we understand the importance of meeting the unique needs and visions of each customer. By ordering your own product prototype, you have the opportunity to see and experience the product firsthand before mass production. We work closely with you in every step of the process, from planning to development, to ensure a prototype that aligns with your desires and requirements. We are committed to providing a satisfying experience and ensuring that every product we produce meets your expectations.",
+    "description": "At Kriya, we take pride in providing a specialized product prototyping service to our customers. We understand the importance of ensuring that the product design aligns with our customers' desires and needs before moving into mass production. Therefore, we are delighted to offer you the opportunity to have a prototype of the product, allowing you to see, feel, and evaluate it firsthand before large-scale production.",
     "link": "/services/prototyping"
   },
   {
     "title": "Best Pricing",
-    "description": "With access to our trusted partner network, we provide transparent and up-to-date pricing information to ensure that you get the best prices. We are committed to fairness and transparency in transactions, so you can make informed decisions based on your needs and budget. With our price comparison service, you can easily find the best deals and optimize the value of every purchase you make.",
+    "description": "Due to our extensive network of suppliers, when we receive a custom order, we have the capability to solicit quotations from several suppliers. This greatly benefits the buyer by enabling us to obtain the best prices efficiently and swiftly. Furthermore, we act as intermediaries in the communication between the buyer and the supplier, thereby mitigating the risk of miscommunication or errors during the manufacturing process.",
     "link": "/services/best-pricing"
+  },
+  {
+    "title": "Certification",
+    "description": "As a dedicated artisanal company, we proudly hold certifications for the products we offer. The superior quality of our products has been recognized through the certifications we have obtained, affirming our commitment to the highest standards in design and production. With a focus on excellence, we ensure that each product we create not only delivers visual appeal but also guarantees exceptional quality and elevated aesthetic value for our customers.",
+    "link": "/certificates"
   }
 ]

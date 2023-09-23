@@ -11,7 +11,9 @@ export default function ProductInfo({ product }) {
 
   return (
     <div>
-      <h1 className="font-inconsolata font-light text-2xl md:text-3xl xl:text-4xl">{product.name}</h1>
+      <h1 className="font-inconsolata font-medium text-2xl md:text-3xl xl:text-4xl">
+        {product.name}
+      </h1>
       <div className="flex flex-col">
         <ul className="flex mt-1 gap-4 md:mt-3 xl:mt-6">
           {TEXTS.map((val, idx) => (
@@ -22,7 +24,7 @@ export default function ProductInfo({ product }) {
                 fontWeight: text === val ? 400 : 300,
               }}
               onClick={() => setText(val)}
-              className="uppercase text-xs font-inconsolata font-light cursor-pointer text-[#292929] md:text-sm xl:text-xl"
+              className="uppercase text-xs font-inconsolata font-light cursor-pointer text-[#292929] hover:opacity-50 md:text-sm xl:text-xl"
             >
               {val}
             </li>
@@ -38,7 +40,9 @@ export default function ProductInfo({ product }) {
         {product[text]}
       </p>
       <div className="w-full flex justify-between mt-5 xl:mt-8">
-        <p className="text-xs font-inconsolata font-light md:text-sm xl:text-xl">Size</p>
+        <p className="text-xs font-inconsolata font-light md:text-sm xl:text-xl">
+          Size
+        </p>
         <p className="text-xs font-inconsolata font-light md:text-sm xl:text-xl">
           {product.dimension}
         </p>

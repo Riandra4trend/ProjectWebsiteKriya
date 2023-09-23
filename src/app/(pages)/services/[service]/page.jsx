@@ -15,7 +15,7 @@ export default function EachServicePage({ params }) {
   );
 
   return (
-    <main className="bg-GRAY-200 pt-12 px-[40px] pb-[800px] lg:px-[120px]">
+    <main className="bg-GRAY-200 pt-12 px-[40px] pb-[200px] lg:px-[120px]">
       <h1 className="w-full text-center font-inconsolata text-4xl md:text-5xl lg:text-[90px]">
         {service.title}
       </h1>
