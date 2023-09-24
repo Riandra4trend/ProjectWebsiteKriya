@@ -17,6 +17,21 @@ export default async function CollectionsPage({ params }) {
       "Illuminate your surroundings with the captivating 'Artisan Glow' collection, brought to you by Kriya, a renowned artisanal company. Our exclusive range of lighting fixtures embodies the perfectfusion of aesthetics, simplicity, and uncompromising quality.",
   };
 
+  const getPreviews = async () => {
+    try {
+      const decoded = decodeURIComponent(params.furniture);
+      const previews = await prisma.previews.findFirst({
+        where: {
+          name: decoded,
+        },
+      });
+
+      return previews
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
   const getProducts = async () => {
     try {
       const decoded = decodeURIComponent(params.furniture);
@@ -53,10 +68,16 @@ export default async function CollectionsPage({ params }) {
     }
   };
   const products = await getProducts();
-
+  const preview = await getPreviews();
+  
   return (
     <main>
-      <Description {...collectionData} />
+      <Description 
+        imageURL={preview.image}
+        collectionName={preview.name.toUpperCase()}
+        collectionTitle={preview.description}
+        collectionDescription={preview.detail}
+       />
 
       <section className="bg-GRAY-200 w-full pt-3 pb-8 md:pt-5 md:pb-[46px] lg:pt-10 lg:pb-[60px] xl:pb-[75px] xl:pt-[80px]">
         <h3 className="font-inter text-xl font-bold w-full text-center">

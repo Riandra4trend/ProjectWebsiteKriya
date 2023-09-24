@@ -25,60 +25,6 @@ export default async function ProductPage({ params }) {
       <div className="mt-10 lg:mt-0 lg:w-[432px] xl:w-[515px]">
         <ProductInfo product={product} />
       </div>
-
-      <div className="mt-12 lg:hidden">
-        <h2 className="text-[#292929] text-2xl font-inconsolata font-light w-[108px] sm:w-full md:text-3xl">
-          Dimension & Details
-        </h2>
-
-        <div className="sm:flex sm:gap-20">
-          <div className="mt-6">
-            <h3 className="text-xl font-inconsolata font-light md:text-2xl">
-              Dimension
-            </h3>
-            <ul className="mt-1 md:mt-3">
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Length (cm)".padEnd(12)}: 25
-                </pre>
-              </li>
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Width (cm)".padEnd(12)}: 25
-                </pre>
-              </li>
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Height (cm)".padEnd(12)}: 140
-                </pre>
-              </li>
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Weight (kg)".padEnd(12)}: 0.8
-                </pre>
-              </li>
-            </ul>
-          </div>
-
-          <div className="mt-6">
-            <h3 className="text-xl font-inconsolata font-light">
-              Details
-            </h3>
-            <ul className="mt-1 md:mt-3">
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Material".padEnd(9)}: Wood
-                </pre>
-              </li>
-              <li>
-                <pre className="text-sm font-inconsolata font-light md:text-base">
-                  {"Body".padEnd(9)}: -
-                </pre>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </main>
   );
 }
