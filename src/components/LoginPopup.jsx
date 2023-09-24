@@ -37,12 +37,12 @@ export default function LoginPopup() {
 
       <div
         style={{ transform: `scale(${scale})` }}
-        className="flex w-[600px] h-[480px] z-10 transition-transform duration-500"
+        className="flex w-[300px] h-[280px] z-10 transition-transform duration-500 lg:w-[600px] lg:h-[480px]"
       >
-        <div className="w-1/2 h-[485px] relative -translate-y-[5px]">
+        <div className="w-1/2 h-[280px] relative -translate-y-[5px] lg:h-[485px]">
           <Image src={MainImage} fill={true} alt="" />
         </div>
-        <div className="w-1/2 bg-BLUE-400 flex flex-col justify-between pb-12">
+        <div className="w-1/2 bg-BLUE-400 flex flex-col justify-between pb-6 lg:pb-12">
           <div>
             <div className="w-full flex justify-between">
               <div className="w-[33px] h-[31px] relative mt-2 ml-2.5">
@@ -58,10 +58,10 @@ export default function LoginPopup() {
 
             <div className="px-6 mt-6">
               <div>
-                <h2 className="uppercase font-poppins text-3xl text-white font-light">
+                <h2 className="uppercase font-poppins text-sm text-white font-light lg:text-3xl">
                   SUBSCRIBE TO OUR WEBSITE Kriya
                 </h2>
-                <p className="font-poppins font-light text-white mt-5 text-sm">
+                <p className="font-poppins font-light text-white mt-5 text-[10px] lg:text-sm">
                   Receive Free Product Samples For Yout First Massive Order Plan
                 </p>
               </div>
@@ -71,7 +71,7 @@ export default function LoginPopup() {
           <Link
             onClick={() => setShow(false)}
             href="/register"
-            className="block mx-6 bg-white hover:bg-GRAY-200 uppercase pt-3 pb-1.5 text-center mt-4 font-semibold text-sm"
+            className="block mx-6 bg-white hover:bg-GRAY-200 uppercase pt-2 pb-1.5 text-center mt-4 font-semibold text-[10px] lg:pt-3 lg:text-sm"
           >
             Register
           </Link>

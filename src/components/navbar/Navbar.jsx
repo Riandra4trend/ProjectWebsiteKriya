@@ -65,6 +65,7 @@ export default function Navbar() {
   const [showCollection, setShowCollection] = useState(false);
 
   const [collectionMobileFlow, setCollectionMobileFlow] = useState(0);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   navigations.forEach((nav) => (nav.action = () => setShowCollection(false)));
   navigations[1].action = () => setShowCollection(!showCollection);
@@ -82,6 +83,7 @@ export default function Navbar() {
   const closeMobileSidebar = () => {
     setMobileShow(false);
     setCollectionMobileFlow(0);
+    setShowMobileSearch(false);
   };
 
   return (
@@ -95,6 +97,7 @@ export default function Navbar() {
           }}
           className="w-full h-full fixed top-0 left-0 z-20"
         />
+
         <div className="hidden top-0 left-0 z-[35] relative bg-BLUE-400 items-center justify-between w-full pl-[59px] pr-[31px] py-[18px] lg:flex xl:pl-[129px] xl:pr-[81px]">
           <Link href="/">
             <Image src={KriyaLogo} width={54} height={54} alt="logo" />
@@ -173,7 +176,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Navbar */}
-      <div className="w-full relative flex items-center pl-12 pr-[30px] py-9 bg-BLUE-400 justify-between md:pl-[60px] md:pr-[57px] md:py-8 lg:hidden">
+      <div className="w-full h-[104px] relative z-[5] lg:hidden">
         {/* Sidebar */}
         <div
           style={{
@@ -303,39 +306,73 @@ export default function Navbar() {
           </div>
         </div>
 
-        <button onClick={() => setMobileShow(true)}>
-          <div className="w-6 h-4 relative md:w-9 md:h-6">
-            <Image src={Hamburger} fill={true} alt="menu" />
-          </div>
-        </button>
-
-        <Link href="/" onClick={closeMobileSidebar}>
-          <div className="flex items-center gap-1 md:gap-2">
-            <div className="w-[30px] h-[30px] relative md:w-[46px] md:h-[46px]">
-              <Image src={KriyaLogo} fill={true} alt="logo" />
-            </div>
-            <h2 className="font-poppins font-semibold text-2xl text-white md:text-[40px]">
-              Kriya
-            </h2>
-          </div>
-        </Link>
-
-        <div className="flex items-center gap-3 md:gap-7">
-          <button className="mt-0.5">
-            <div className="w-6 h-6 relative md:w-9 md:h-9">
-              <Image src={MagnifyWhite} fill={true} alt="search" />
+        <div className="absolute top-0 left-0 w-full z-[5] flex items-center pl-12 pr-[30px] py-9 bg-BLUE-400 justify-between md:pl-[60px] md:pr-[57px] md:py-8">
+          <button onClick={() => setMobileShow(true)}>
+            <div className="w-6 h-4 relative md:w-9 md:h-6">
+              <Image src={Hamburger} fill={true} alt="menu" />
             </div>
           </button>
 
-          <Link
-            className="block"
-            href="/collections/hanging%20lamps"
-            onClick={closeMobileSidebar}
-          >
-            <div className="w-6 h-6 relative md:w-9 md:h-9">
-              <Image src={ShoppingBag} fill={true} alt="cart" />
+          <Link href="/" onClick={closeMobileSidebar}>
+            <div className="flex items-center gap-1 md:gap-2">
+              <div className="w-[30px] h-[30px] relative md:w-[46px] md:h-[46px]">
+                <Image src={KriyaLogo} fill={true} alt="logo" />
+              </div>
+              <h2 className="font-poppins font-semibold text-2xl text-white md:text-[40px]">
+                Kriya
+              </h2>
             </div>
           </Link>
+
+          <div className="flex items-center gap-3 md:gap-7">
+            <button className="mt-0.5"
+            onClick={() => setShowMobileSearch(!showMobileSearch)}
+            >
+              <div className="w-6 h-6 relative md:w-9 md:h-9">
+                <Image src={MagnifyWhite} fill={true} alt="search" />
+              </div>
+            </button>
+
+            <Link
+              className="block"
+              href="/collections/hanging%20lamps"
+              onClick={closeMobileSidebar}
+            >
+              <div className="w-6 h-6 relative md:w-9 md:h-9">
+                <Image src={ShoppingBag} fill={true} alt="cart" />
+              </div>
+            </Link>
+          </div>
+        </div>
+
+        {/* Mobile Searchbar */}
+        <div
+          style={{
+            transform: showMobileSearch ? "translateY(100%)" : null,
+          }}
+          className="absolute flex items-center justify-center py-4 overflow-auto transition-transform bottom-0 left-0 w-full bg-BLUE-400 border-t border-white"
+        >
+          <div className="flex rounded-[24px] w-[80%] bg-CREAM-400 items-center px-2.5 py-1.5">
+            <label
+              htmlFor="navbar-search"
+              className="block w-[18px] h-[19px] shrink-0 mr-2.5"
+            >
+              <Image src={MagnifyBlack} width={18} height={19} alt="search" />
+            </label>
+            <input
+              className="bg-transparent outline-none w-full font-inter text-sm py-1 pl-0 border-none focus:ring-0"
+              id="navbar-search"
+              type="text"
+              value={query}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleEnter();
+                  setQuery("");
+                }
+              }}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
         </div>
       </div>
     </div>
