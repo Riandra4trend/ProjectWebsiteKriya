@@ -23,7 +23,7 @@ export default function MiddleSection({
         </p>
       </div>
 
-      <div className="w-[43vw] h-auto aspect-square relative shrink-0 lg:h-[631px] lg:aspect-auto lg:w-[55vw] xl:w-[55.2vw]">
+      <div className="w-[43vw] h-auto aspect-square relative shrink-0 lg:h-[731px] lg:aspect-auto lg:w-[55vw] xl:w-[55.2vw]">
         <Image
           className="lg:object-cover"
           src={imageURL || MiddleImage}
