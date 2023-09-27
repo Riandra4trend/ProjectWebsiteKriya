@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 // Asset imports
 import MessageIcon from "@/assets/icons/sidebar/message-icon.svg";
 
@@ -13,13 +13,24 @@ import FacebookLogo from "@/assets/icons/facebook.svg";
 import WhatsappLogo from "@/assets/icons/whatsapp.svg";
 
 import contacts from "@/constants/contacts.json";
+import { useSession } from "next-auth/react";
 
 // Component imports
 import UserChat from "./chat/UserChat";
 import AdminChat from "./chat/AdminChat";
 
+
 // TODO: Add auto scroll to bottom when new message is added
 export default function Sidebar() {
+  const session = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (session?.status === "authenticated") {
+      router.push("/");
+    }
+  })
+
   const initData = [
     {
       type: "QUESTION",
@@ -62,8 +73,11 @@ export default function Sidebar() {
           style={{ transform: chatOpen ? "translateX(0)" : "translateX(100%)" }}
           className="absolute right-0 -bottom-10 w-[373px] h-[611px] z-[100] transition-all duration-500 rounded-l-[10px] pl-0.5 lg:bottom-0"
         >
-          {/* <UserChat /> */}
-          <AdminChat />
+          {session?.data?.user?.role === "USER" ? (
+            <UserChat/>
+          ) : (
+            <AdminChat />
+          )}
         </div>
 
         <ul
