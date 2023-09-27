@@ -14,12 +14,6 @@ export default function LoginForm() {
   const router = useRouter();
   const session = useSession();
 
-  useEffect(() => {
-    if (session?.status === "authenticated") {
-      router.push("/");
-    }
-  })
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     signIn("credentials",

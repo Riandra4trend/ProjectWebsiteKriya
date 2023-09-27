@@ -1,13 +1,24 @@
-// Notice from where NextResponse is imported:
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import connectMongoDB from "@/helpers/db";
 
-// Notice the funciton definiton:
-export async function GET(req) {
-  try {
-    await connectMongoDB();
-    return NextResponse.json({ name: 'John Doe' });
-  } catch (err) {
-    return NextResponse.error(err);
-  }
+export async function GET(request) {
+    try {
+        const users = await prisma.users.findMany({
+          orderBy: {
+              createdAt: 'desc'
+          },
+          where: {
+              NOT: {
+                  role: 'ADMIN'
+              }
+          }
+        });
+        return new NextResponse(JSON.stringify(users), {
+            status: 200,
+        });
+    } catch (err) {
+        return new NextResponse(err.message, {
+            status: 500,
+        });
+    }
 }
