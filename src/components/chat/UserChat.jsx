@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import axios from 'axios';
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -21,14 +23,37 @@ export default function UserChat() {
     },
   ];
 
-  const [chatList, setChatList] = useState(initData);
+  const [chatList, setChatList] = useState([]);
+  const [chatId, setChatId] = useState("");
   const [currMessage, setCurrMessage] = useState("");
+
+  const fetchData = async () => {
+    try {
+      const res = await axios.get("http://localhost:3000/api/conversation");
+      const data = res.data[0];
+      setChatList(data.messages.map((item) => {
+        return {
+          type: item.messageType,
+          message: item.body
+        }
+      }))
+      setChatId(data.id)
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleEnter = () => {
     setChatList((prev) => {
       const newChatList = [...prev, { type: "QUESTION", message: currMessage }];
-
-      // FETCH DISINI (?)
+      axios.post("http://localhost:3000/api/messages", {
+        message: currMessage,
+        conversationId: chatId,
+        type: "QUESTION",
+      });
 
       return newChatList;
     });

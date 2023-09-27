@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -10,6 +11,23 @@ import SendIcon from "@/assets/icons/sidebar/send-icon.png";
 import ArrowRight from "@/assets/icons/navbar/arrow-right.svg";
 
 export default function UserChat() {
+  const [bubbleList, setBubbleList] = useState([]);
+  
+  const fetchData = async () => {
+    try {
+      const res = await axios.get("http://localhost:3000/api/conversation");
+      setBubbleList(res.data);
+      console.log(bubbleList)
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    fetchData();
+    console.log(bubbleList)
+  }, []);
+
   const initChat = [
     {
       type: "QUESTION",
@@ -21,39 +39,26 @@ export default function UserChat() {
     },
   ];
 
-  const initBubble = [
-    {
-      initial: "TD",
-      messageHeader: "Hello I wanna ask you...",
-      date: new Date(2023, 5, 23, 12, 0),
-      message: initChat,
-    },
-    {
-      initial: "DZ",
-      messageHeader: "Hai, My name is Dillon...",
-      date: new Date(2023, 5, 23, 12, 0),
-      message: initChat,
-    },
-    {
-      initial: "MN",
-      messageHeader: "Hai, My name is Mas Nanang...",
-      date: new Date(2023, 5, 23, 12, 0),
-      message: initChat,
-    },
-  ];
+  const chat = []
 
   const [chatList, setChatList] = useState([]);
-  const [bubbleList, setBubbleList] = useState(initBubble);
 
+  const [chatId, setChatId] = useState("");
   const [currMessage, setCurrMessage] = useState("");
   const [showChat, setShowChat] = useState(false);
 
   // Handle 'enter' key
   const handleEnter = () => {
     setChatList((prev) => {
-      const newChatList = [...prev, { type: "QUESTION", message: currMessage }];
+      const newChatList = [...prev, { type: "ANSWER", message: currMessage }];
 
-      // FETCH DISINI (?)
+      axios.post("http://localhost:3000/api/messages", {
+        message: currMessage,
+        conversationId: chatId,
+        type: "ANSWER",
+      });
+
+      console.log(chatId);
 
       return newChatList;
     });
@@ -62,7 +67,13 @@ export default function UserChat() {
   // Handle show message
   const handleShowMessage = (idx) => {
     setShowChat(true);
-    setChatList(bubbleList[idx].message);
+    setChatId(bubbleList[idx].id);
+    setChatList(bubbleList[idx].messages.map((item) => {
+      return {
+        type: item.messageType,
+        message: item.body
+      }
+    }))
   };
 
   return (
@@ -91,26 +102,16 @@ export default function UserChat() {
               >
                 <div className="bg-GRAY-200 rounded-full flex items-center justify-center w-[50px] h-[50px]">
                   <p className="font-poppins font-semibold uppercase">
-                    {item.initial}
+                    {item.users[1].fullName.charAt(0)}
                   </p>
                 </div>
 
                 <div className="flex-auto">
                   <p className="font-poppins text-sm font-light">
-                    {item.messageHeader}
+                    {item.users[1].fullName}
                   </p>
                   <p className="font-poppins text-sm font-light opacity-60 mt-1">
-                    {item.date.toLocaleTimeString("en-us", {
-                      minute: "2-digit",
-                      hour: "2-digit",
-                      hour12: false,
-                    })}{" "}
-                    |{" "}
-                    {item.date.toLocaleDateString("en-us", {
-                      month: "long",
-                      day: "2-digit",
-                      year: "numeric",
-                    })}
+                    
                   </p>
                 </div>
               </button>
@@ -140,7 +141,7 @@ export default function UserChat() {
               <li
                 style={{
                   justifyContent:
-                    item.type === "QUESTION" ? "flex-end" : "flex-start",
+                    item.type === "ANSWER" ? "flex-end" : "flex-start",
                 }}
                 key={index}
                 className="w-full flex"
@@ -148,7 +149,7 @@ export default function UserChat() {
                 <div
                   style={{
                     flexDirection:
-                      item.type === "QUESTION" ? "row" : "row-reverse",
+                      item.type === "ANSWER" ? "row" : "row-reverse",
                   }}
                   className="flex max-w-[160px] w-fit"
                 >
@@ -158,7 +159,7 @@ export default function UserChat() {
                   <div
                     style={{
                       transform:
-                        item.type === "QUESTION" ? "scaleX(1)" : "scaleX(-1)",
+                        item.type === "ANSWER" ? "scaleX(1)" : "scaleX(-1)",
                     }}
                     className="w-[9px] h-2.5 relative shrink-0 -mt-[1px]"
                   >
