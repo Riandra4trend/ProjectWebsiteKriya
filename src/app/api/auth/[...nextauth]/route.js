@@ -39,6 +39,23 @@ export const authOptions = {
     pages: {
         error: '/login',
     },
+    callbacks: {
+        async jwt({ token, user}){
+            if (user) {
+                token.role = user.role
+                token.conversationId = user.conversationId
+            }
+            return token
+        },
+        async session({ session, token }) {
+            if (session?.user) {
+                session.user.role = token.role
+                
+            }
+            return session
+        }
+
+    }
 }
 
 const handler = NextAuth(authOptions);
