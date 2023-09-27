@@ -9,10 +9,7 @@ export default async function Home() {
   const getProducts = async () => {
     try {
       const productsCount = await prisma.products.count();
-      const skip = Math.floor(Math.random() * productsCount);
       const products = await prisma.products.findMany({
-        take: 12,
-        skip: skip,
         orderBy: {
           updatedAt: "desc",
         },
