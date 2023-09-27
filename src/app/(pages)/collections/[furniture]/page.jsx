@@ -59,7 +59,6 @@ export default async function CollectionsPage({ params }) {
           image: true,
           dimension: true,
         },
-        take: 12,
       });
 
       return products;
