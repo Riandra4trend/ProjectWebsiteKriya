@@ -17,7 +17,6 @@ export default function UserChat() {
     try {
       const res = await axios.get("http://localhost:3000/api/conversation");
       setBubbleList(res.data);
-      console.log(bubbleList)
     } catch (error) {
       console.log(error);
     }
@@ -25,7 +24,6 @@ export default function UserChat() {
 
   useEffect(() => {
     fetchData();
-    console.log(bubbleList)
   }, []);
 
   const initChat = [
@@ -38,8 +36,6 @@ export default function UserChat() {
       message: "You can learn React by reading the documentation.",
     },
   ];
-
-  const chat = []
 
   const [chatList, setChatList] = useState([]);
 
@@ -57,8 +53,6 @@ export default function UserChat() {
         conversationId: chatId,
         type: "ANSWER",
       });
-
-      console.log(chatId);
 
       return newChatList;
     });

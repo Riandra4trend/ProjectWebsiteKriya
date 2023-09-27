@@ -75,7 +75,6 @@ export async function GET(request) {
 
     try {
         if (currentUser.role === 'ADMIN') {
-            console.log("MASUK ADMIN")
             const conversation = await prisma.conversation.findMany({
                 orderBy: {
                     lastMessageAt: 'desc'
