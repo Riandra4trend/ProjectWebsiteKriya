@@ -37,6 +37,19 @@ export default function AdminChat() {
       console.log(error);
     }
   }
+
+  function convertTime(isoString) {
+    const date = new Date(isoString);
+
+    const timeString = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    const dateString = date.toLocaleDateString('en-US', options);
+
+    const formattedDateTime = `${timeString} | ${dateString}`;
+    
+    return formattedDateTime;
+  }
   
   useEffect(() => {
     fetchData();
@@ -138,18 +151,18 @@ export default function AdminChat() {
                 </div>
 
                 <div className="flex-auto">
-                  <p className="font-poppins text-sm font-light">
-                    {item.users[1].fullName}
-                  </p>
                   {item.messages[item.messages.length - 1].messageType === "ANSWER"  ? (
-                  <p className="font-poppins text-sm font-light opacity-60 mt-1">
+                  <p className="font-poppins text-sm font-light">
                     {item.messages[item.messages.length - 1].body}
                   </p>
                 ) : (
-                  <p className="font-poppins text-sm font-bold opacity-60 mt-1">
+                  <p className="font-poppins text-sm font-bold">
                     {item.messages[item.messages.length - 1].body}
                   </p>
                 )}
+                  <p className="font-poppins text-sm font-light opacity-60 mt-1">
+                    {convertTime(item.lastMessageAt)}
+                  </p>
                 </div>
               </button>
             ))}
