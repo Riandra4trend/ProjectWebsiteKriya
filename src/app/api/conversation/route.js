@@ -4,68 +4,72 @@ import { prisma } from "@/lib/prisma"
 import { useSession } from "next-auth/react"
 
 export const POST = async (req) => {
-    try {
-        const currentUser = await getCurrentUser();
-        const body = await req.json()
-        const {
-            userId
-        } = body;
-        
-        console.log(body)
-        if (!currentUser?.id || !currentUser?.email) {
-            return new NextResponse('Unauthorized', { status: 401 })
-        }
-
-        const exisitingConversations = await prisma.conversation.findMany({
-            where : {
-                OR: [
-                    {
-                        userIds: {
-                            equals: [currentUser.id, userId]
-                        }
-                    },
-                    {
-                        userIds: {
-                            equals: [userId, currentUser.id]
-                        }
-                    }
-                ]
+        try {
+            const currentUser = await getCurrentUser();
+            const body = await req.json()
+            const {
+                userId
+            } = body;
+            
+            if (!currentUser?.id || !currentUser?.email) {
+                return new NextResponse('Unauthorized', { status: 401 })
             }
-        })
-
-        const singleConversation = exisitingConversations[0];
-
-        if (singleConversation) {
-            return NextResponse.json(singleConversation);
-        }
-
-        const newConversation = await prisma.conversation.create({
-            data: {
-                users: {
-                    connect: [
+    
+            const exisitingConversations = await prisma.conversation.findMany({
+                where : {
+                    OR: [
                         {
-                            id: currentUser.id
+                            userIds: {
+                                equals: [currentUser.id, userId]
+                            }
                         },
                         {
-                            id: userId
+                            userIds: {
+                                equals: [userId, currentUser.id]
+                            }
                         }
                     ]
                 }
-            },
-            include: {
-                users: true
+            })
+    
+            const singleConversation = exisitingConversations[0];
+    
+            if (singleConversation) {
+                return NextResponse.json(singleConversation);
             }
-        });
-
-        console.log(newConversation)
-
-        return NextResponse.json(newConversation);
-
-    } catch(error) {
-        console.log(error)
-        return new NextResponse('Internal Error', { status: 500 })
-    }
+    
+            const newConversation = await prisma.conversation.create({
+                data: {
+                    users: {
+                        connect: [
+                            {
+                                id: currentUser.id
+                            },
+                            {
+                                id: userId
+                            }
+                        ]
+                    }
+                },
+                include: {
+                    users: true
+                }
+            });
+    
+            // newConversation.users.map((user) => {
+            //     if (user.email) {
+            //       pusherServer.trigger(user.email, "conversation:new", newConversation);
+            //     }
+            // });
+    
+            return NextResponse.json(newConversation);
+    
+        } catch(error) {
+            console.log(error)
+            return new NextResponse('Internal Error', { status: 500 })
+        }
 }
+    
 
 export async function GET(request) {
     const currentUser = await getCurrentUser();

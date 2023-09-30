@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+
+import { useEffect, useState, useRef, useMemo } from "react";
+import { useSession } from "next-auth/react"
+
 import axios from "axios";
+import Pusher from 'pusher-js';
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -10,53 +14,76 @@ import ChatPoint from "@/assets/icons/sidebar/chat-point.svg";
 import SendIcon from "@/assets/icons/sidebar/send-icon.png";
 import ArrowRight from "@/assets/icons/navbar/arrow-right.svg";
 
-export default function UserChat() {
+export default function AdminChat() {
   const [bubbleList, setBubbleList] = useState([]);
-  
-  const fetchData = async () => {
-    try {
-      const res = await axios.get("http://localhost:3000/api/conversation");
-      setBubbleList(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const initChat = [
-    {
-      type: "QUESTION",
-      message: "What is the best way to learn React?",
-    },
-    {
-      type: "ANSWER",
-      message: "You can learn React by reading the documentation.",
-    },
-  ];
-
   const [chatList, setChatList] = useState([]);
 
   const [chatId, setChatId] = useState("");
   const [currMessage, setCurrMessage] = useState("");
   const [showChat, setShowChat] = useState(false);
 
-  // Handle 'enter' key
-  const handleEnter = () => {
-    setChatList((prev) => {
-      const newChatList = [...prev, { type: "ANSWER", message: currMessage }];
+  const { data: session } = useSession();
 
-      axios.post("http://localhost:3000/api/messages", {
-        message: currMessage,
-        conversationId: chatId,
-        type: "ANSWER",
-      });
+  const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_APP_KEY, {
+    cluster: 'ap1',
+  });
 
-      return newChatList;
-    });
-  };
+  const fetchData = async () => {
+    try {
+      const res = await axios.get("http://localhost:3000/api/conversation");
+      setChatId(res.data[0].id);
+      setBubbleList(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    var channel = pusher.subscribe(chatId);
+    channel.bind('messages:new', (newMessage) => {
+      setChatList((prevChatList)=> [
+        ...prevChatList,
+        {
+          type: newMessage.messageType,
+          message: newMessage.body,
+        }
+      ])
+    })
+    
+    return() => {
+      pusher.unsubscribe(chatId);
+      channel.unbind('messages:new', (newMessage) => {
+        setChatList((prevChatList)=> [
+          ...prevChatList,
+          {
+            type: newMessage.messageType,
+            message: newMessage.body,
+          }
+        ])
+      })
+    
+    }
+  }, [chatId])
+
+  useEffect(() => {
+    // budi@gmail.com = Email Admin
+    var channel = pusher.subscribe("budi@gmail.com");
+    channel.bind('conversation:update', (message) => {
+      bubbleList.map((item) => {
+        if (item.id === message.conversationId) {
+          if (item.messages[item.messages.length - 1].id !== message.id) {
+            item.messages = [...item.messages, message];
+          }
+        }
+      })
+      setBubbleList([...bubbleList]);
+    }
+    )
+  }, [chatList])
 
   // Handle show message
   const handleShowMessage = (idx) => {
@@ -68,6 +95,16 @@ export default function UserChat() {
         message: item.body
       }
     }))
+  };
+
+  // Handle 'enter' key
+  const handleEnter = () => {
+    if (currMessage === "") return;
+    axios.post("http://localhost:3000/api/messages", {
+        message: currMessage,
+        conversationId: chatId,
+        type: "ANSWER",
+      });
   };
 
   return (
@@ -104,9 +141,15 @@ export default function UserChat() {
                   <p className="font-poppins text-sm font-light">
                     {item.users[1].fullName}
                   </p>
+                  {item.messages[item.messages.length - 1].messageType === "ANSWER"  ? (
                   <p className="font-poppins text-sm font-light opacity-60 mt-1">
-                    
+                    {item.messages[item.messages.length - 1].body}
                   </p>
+                ) : (
+                  <p className="font-poppins text-sm font-bold opacity-60 mt-1">
+                    {item.messages[item.messages.length - 1].body}
+                  </p>
+                )}
                 </div>
               </button>
             ))}

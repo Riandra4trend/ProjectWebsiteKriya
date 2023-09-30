@@ -1,6 +1,7 @@
- import getCurrentUser from "@/app/actions/getCurrentUser";
+import getCurrentUser from "@/app/actions/getCurrentUser";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import Pusher from "pusher";
 
  export async function POST(request) {
     try {
@@ -8,7 +9,6 @@ import { NextResponse } from "next/server";
         const body = await request.json();
         const { message, conversationId, type } = body;
 
-        console.log(body);
         if (!currentUser?.id || !currentUser?.email) {
             return new NextResponse('Unauthorized', { status: 401 });
         }
@@ -39,31 +39,42 @@ import { NextResponse } from "next/server";
             }
         });
 
-        // const updatedConversation = await prisma.conversation.update({
-        //     where: {
-        //         id: conversationId
-        //     },
-        //     data: {
-        //         lastMessageAt: new Date(),
-        //         messages: {
-        //             connect: {
-        //                 id: newMessage.id
-        //             }
-        //         },
-        //         messageType: type,
-        //     },
-        //     include: {
-        //         users: true,
-        //         message: {
-        //             include: {
-        //                 seen: true
-        //             }
-        //         }
-        //     }
-        // })
+        const updatedConversation = await prisma.conversation.update({
+            where: {
+                id: conversationId
+            },
+            data: {
+                lastMessageAt: new Date(),
+                messages: {
+                    connect: {
+                        id: newMessage.id
+                    }
+                },
+            },
+            include: {
+                users: true,
+                messages: {
+                    include: {
+                        seen: true
+                    }
+                }
+            }
+        })
 
+        const pusher = new Pusher({
+            appId: process.env.PUSHER_APP_ID,
+            key: process.env.NEXT_PUBLIC_PUSHER_APP_KEY,
+            secret: process.env.PUSHER_SECRET,
+            cluster: 'ap1',
+            useTLS: true
+        })
+
+        await pusher.trigger(conversationId, 'messages:new', newMessage)
+        const lastMessage = updatedConversation.messages[updatedConversation.messages.length - 1];
+        await pusher.trigger(process.env.ADMIN_EMAIL, 'conversation:update', lastMessage)
         return NextResponse.json(newMessage);
     } catch (error) {
+        console.log("error di api mes")
         console.log(error);
         return new NextResponse('InternalError', { status: 500 })
     }

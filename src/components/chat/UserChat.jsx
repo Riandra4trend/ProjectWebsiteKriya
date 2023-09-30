@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import axios from 'axios';
+import Pusher from "pusher-js";
 
 // Asset imports
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
@@ -12,23 +13,12 @@ import MailIcon from "@/assets/icons/sidebar/mail-icon.svg";
 import SendIcon from "@/assets/icons/sidebar/send-icon.png";
 
 export default function UserChat() {
-  const initData = [
-    {
-      type: "QUESTION",
-      message: "What is the best way to learn React?",
-    },
-    {
-      type: "ANSWER",
-      message: "You can learn React by reading the documentation.",
-    },
-  ];
-
   const [chatList, setChatList] = useState([]);
   const [chatId, setChatId] = useState("");
   const [currMessage, setCurrMessage] = useState("");
-
-  const fetchData = async () => {
-    try {
+  
+  useEffect( () => {
+    const fetchData = async () => {
       const res = await axios.get("http://localhost:3000/api/conversation");
       const data = res.data[0];
       setChatList(data.messages.map((item) => {
@@ -38,25 +28,46 @@ export default function UserChat() {
         }
       }))
       setChatId(data.id)
-    } catch (error) {
-      console.log(error);
     }
-  }
-  useEffect(() => {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_APP_KEY, {
+      cluster: 'ap1',
+    });
+
+    const channel = pusher.subscribe(chatId);
+    channel.bind('messages:new', (newMessage) => {
+      setChatList((prevChatList)=> [
+        ...prevChatList,
+        {
+          type: newMessage.messageType,
+          message: newMessage.body,
+        }
+      ])
+    })
+    return() => {
+      pusher.unsubscribe(chatId);
+      channel.unbind('messages:new', (newMessage) => {
+        setChatList((prevChatList)=> [
+          ...prevChatList,
+          {
+            type: newMessage.messageType,
+            message: newMessage.body,
+          }
+        ])
+      })
+    }
+  }, [chatId])
+
   const handleEnter = () => {
-    setChatList((prev) => {
-      const newChatList = [...prev, { type: "QUESTION", message: currMessage }];
-      axios.post("http://localhost:3000/api/messages", {
-        message: currMessage,
+    if (currMessage === "") return;
+    axios.post("http://localhost:3000/api/messages", {
+        message : currMessage,
         conversationId: chatId,
         type: "QUESTION",
       });
-
-      return newChatList;
-    });
   };
 
   return (
