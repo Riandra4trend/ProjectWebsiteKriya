@@ -50,6 +50,15 @@ export default function AdminChat() {
     
     return formattedDateTime;
   }
+
+  function sortBubbleListByLastMessage(bubbleList) {
+    bubbleList.sort((a, b) => {
+      const dateA = new Date(a.lastMessageAt);
+      const dateB = new Date(b.lastMessageAt);
+  
+      return dateB - dateA;
+    });
+  }
   
   useEffect(() => {
     fetchData();
@@ -89,10 +98,12 @@ export default function AdminChat() {
       bubbleList.map((item) => {
         if (item.id === message.conversationId) {
           if (item.messages[item.messages.length - 1].id !== message.id) {
+            item.lastMessageAt = message.createdAt;
             item.messages = [...item.messages, message];
           }
         }
       })
+      sortBubbleListByLastMessage(bubbleList);
       setBubbleList([...bubbleList]);
     }
     )
