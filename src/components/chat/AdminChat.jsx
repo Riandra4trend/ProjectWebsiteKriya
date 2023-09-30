@@ -83,7 +83,7 @@ export default function AdminChat() {
       setBubbleList([...bubbleList]);
     }
     )
-  }, [chatList])
+  })
 
   // Handle show message
   const handleShowMessage = (idx) => {
