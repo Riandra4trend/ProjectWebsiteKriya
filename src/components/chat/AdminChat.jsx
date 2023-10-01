@@ -22,8 +22,6 @@ export default function AdminChat() {
   const [currMessage, setCurrMessage] = useState("");
   const [showChat, setShowChat] = useState(false);
 
-  const { data: session } = useSession();
-
   const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_APP_KEY, {
     cluster: 'ap1',
   });

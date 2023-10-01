@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import axios from 'axios';
 import Pusher from "pusher-js";
@@ -16,7 +16,8 @@ export default function UserChat() {
   const [chatList, setChatList] = useState([]);
   const [chatId, setChatId] = useState("");
   const [currMessage, setCurrMessage] = useState("");
-  
+  const chatContainerRef = useRef(null);
+
   useEffect( () => {
     const fetchData = async () => {
       const res = await axios.get("http://localhost:3000/api/conversation");
@@ -47,6 +48,10 @@ export default function UserChat() {
         }
       ])
     })
+
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
     return() => {
       pusher.unsubscribe(chatId);
       channel.unbind('messages:new', (newMessage) => {
@@ -79,7 +84,10 @@ export default function UserChat() {
         <h2 className="font-prata text-2xl text-white">Kriya</h2>
       </div>
 
-      <ul className="h-[378px] w-full gap-3.5 flex flex-col py-3.5 px-2 overflow-y-auto overflow-x-hidden bg-white mt-4 rounded-[10px]">
+      <ul
+        ref={chatContainerRef}
+        className="h-[378px] w-full gap-3.5 flex flex-col py-3.5 px-2 overflow-y-auto overflow-x-hidden bg-white mt-4 rounded-[10px]"
+      >
         {chatList?.map((item, index) => (
           <li
             style={{

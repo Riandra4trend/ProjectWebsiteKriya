@@ -25,12 +25,6 @@ export default function Sidebar() {
   const session = useSession();
   const router = useRouter();
 
-  useEffect(() => {
-    if (session?.status === "authenticated") {
-      router.push("/");
-    }
-  })
-
   const initData = [
     {
       type: "QUESTION",
