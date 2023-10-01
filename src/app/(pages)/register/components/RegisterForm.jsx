@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { toast } from "react-hot-toast";
 import axios from "axios"
 
@@ -18,7 +19,14 @@ export default function RegisterForm() {
   const [abn, setAbn] = useState("");
   const [agreement, setAgreement] = useState(false);
 
+  const session  = useSession();
   const router = useRouter();
+
+  useEffect(() => {
+    if (session?.status === "authenticated") {
+      router.push("/");
+    }
+  })
 
   const handleSubmit = async (e) => {
     e.preventDefault();

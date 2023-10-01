@@ -8,11 +8,17 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
 
 export default function LoginForm() {
+  const session  = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (session?.status === "authenticated") {
+      router.push("/");
+    }
+  });
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const router = useRouter();
-  const session = useSession();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
