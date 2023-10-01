@@ -2,15 +2,35 @@ import Image from "next/image";
 
 // Component imports
 import ProductInfo from "../components/ProductInfo";
+import getSession from "@/app/actions/getSession";
 
 export default async function ProductPage({ params }) {
+  const session = await getSession();
   const getProduct = async () => {
     try {
-      const products = await prisma.products.findUnique({
-        where: {
-          id: params.id,
-        },
-      });
+      let products
+      if(session) {
+        products = await prisma.products.findUnique({
+          where: {
+            id: params.id,
+          },
+        });
+      } else {
+        products = await prisma.products.findUnique({
+          where: {
+            id: params.id,
+          },
+          select: {
+            id: true,
+            name: true,
+            image: true,
+            dimension: true,
+            description: true,
+            detail: true,
+            delivery: true
+          },
+        });
+      }
 
       return products;
     } catch (err) {

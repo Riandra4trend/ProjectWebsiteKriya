@@ -31,7 +31,7 @@ export default function ProductInfo({ product }) {
           ))}
         </ul>
         <p className="text-sm font-inconsolata font-light mt-1 md:text-base xl:text-2xl">
-          ${product.price}
+          {product.price ? `$ ${product.price}` : ''}
         </p>
         <div className="w-full h-[1px] bg-black mt-4" />
       </div>

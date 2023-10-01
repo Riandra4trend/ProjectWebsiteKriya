@@ -4,8 +4,11 @@ import { prisma } from "@/lib/prisma";
 import Slideshow from "@/components/Slideshow";
 import Description from "./components/Description";
 import ProductsSection from "./components/ProductsSection";
+import getSession from "@/app/actions/getSession";
 
 export default async function CollectionsPage({ params }) {
+  const session = await getSession();
+
   const getPreviews = async () => {
     try {
       const decoded = decodeURIComponent(params.furniture);
@@ -24,31 +27,59 @@ export default async function CollectionsPage({ params }) {
   const getProducts = async () => {
     try {
       const decoded = decodeURIComponent(params.furniture);
-      const products = await prisma.products.findMany({
-        where: {
-          OR: [
-            {
-              furnitureType: decoded,
-            },
-            {
-              name: {
-                contains: decoded,
-                mode: "insensitive",
+      let products;
+      if (session) {
+        products = await prisma.products.findMany({
+          where: {
+            OR: [
+              {
+                furnitureType: decoded,
               },
-            },
-          ],
-        },
-        orderBy: {
-          updatedAt: "desc",
-        },
-        select: {
-          id: true,
-          name: true,
-          price: true,
-          image: true,
-          dimension: true,
-        },
-      });
+              {
+                name: {
+                  contains: decoded,
+                  mode: "insensitive",
+                },
+              },
+            ],
+          },
+          orderBy: {
+            updatedAt: "desc",
+          },
+          select: {
+            id: true,
+            name: true,
+            price: true,
+            image: true,
+            dimension: true,
+          },
+        });
+      } else {
+        products = await prisma.products.findMany({
+          where: {
+            OR: [
+              {
+                furnitureType: decoded,
+              },
+              {
+                name: {
+                  contains: decoded,
+                  mode: "insensitive",
+                },
+              },
+            ],
+          },
+          orderBy: {
+            updatedAt: "desc",
+          },
+          select: {
+            id: true,
+            name: true,
+            image: true,
+            dimension: true,
+          },
+        });
+      }
 
       return products;
     } catch (err) {

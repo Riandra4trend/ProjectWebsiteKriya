@@ -69,8 +69,9 @@ export default function ProductsSection({ products }) {
                         )}
                       </div>
                     </Link>
+                    
                     <h5 className="font-inter font-semibold w-full text-lg mt-5">
-                      $ {product.price}
+                    {product.price ? `$ ${product.price}` : ''}
                     </h5>
                     <p className="font-inter text-lg w-full">{product.name}</p>
                     <p className="font-inter text-lg w-full">
