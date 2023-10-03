@@ -9,21 +9,6 @@ import getSession from "@/app/actions/getSession";
 export default async function CollectionsPage({ params }) {
   const session = await getSession();
 
-  const getPreviews = async () => {
-    try {
-      const decoded = decodeURIComponent(params.furniture);
-      const previews = await prisma.previews.findFirst({
-        where: {
-          name: decoded,
-        },
-      });
-
-      return previews;
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
   const getProducts = async () => {
     try {
       const decoded = decodeURIComponent(params.furniture);
@@ -88,6 +73,22 @@ export default async function CollectionsPage({ params }) {
   };
 
   const products = await getProducts();
+
+  const getPreviews = async () => {
+    try {
+      const decoded = decodeURIComponent(params.furniture);
+      const previews = await prisma.previews.findFirst({
+        where: {
+          name: products.furnitureType
+        },
+      });
+
+      return previews;
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  
   const preview = await getPreviews();
 
   return (
