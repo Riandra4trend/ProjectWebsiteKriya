@@ -74,8 +74,6 @@ import Pusher from "pusher";
         await pusher.trigger(process.env.ADMIN_EMAIL, 'conversation:update', lastMessage)
         return NextResponse.json(newMessage);
     } catch (error) {
-        console.log("error di api mes")
-        console.log(error);
         return new NextResponse('InternalError', { status: 500 })
     }
  }
