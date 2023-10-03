@@ -31,6 +31,7 @@ export default function AdminChat() {
       const res = await axios.get("http://localhost:3000/api/conversation");
       setChatId(res.data[0].id);
       setBubbleList(res.data);
+      console.log(res.data)
     } catch (error) {
       console.log(error);
     }
@@ -102,6 +103,7 @@ export default function AdminChat() {
         }
       })
       sortBubbleListByLastMessage(bubbleList);
+      console.log(bubbleList)
       setBubbleList([...bubbleList]);
     }
     )
@@ -160,15 +162,19 @@ export default function AdminChat() {
                 </div>
 
                 <div className="flex-auto">
-                  {item.messages[item.messages.length - 1].messageType === "ANSWER"  ? (
-                  <p className="font-poppins text-sm font-light">
-                    {item.messages[item.messages.length - 1].body}
-                  </p>
-                ) : (
-                  <p className="font-poppins text-sm font-bold">
-                    {item.messages[item.messages.length - 1].body}
-                  </p>
-                )}
+                  {item.messages.length === 0 ? (
+                      <p className="font-poppins text-sm font-light italic">No messages.</p>
+                    ) : (
+                      item.messages[item.messages.length - 1].messageType === "ANSWER" ? (
+                        <p className="font-poppins text-sm font-light">
+                          {item.messages[item.messages.length - 1].body}
+                        </p>
+                      ) : (
+                        <p className="font-poppins text-sm font-bold">
+                          {item.messages[item.messages.length - 1].body}
+                        </p>
+                      )
+                    )}
                   <p className="font-poppins text-sm font-light opacity-60 mt-1">
                     {convertTime(item.lastMessageAt)}
                   </p>
