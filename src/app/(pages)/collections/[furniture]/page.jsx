@@ -61,6 +61,7 @@ export default async function CollectionsPage({ params }) {
             id: true,
             name: true,
             image: true,
+            furnitureType: true,
             dimension: true,
           },
         });
@@ -73,13 +74,12 @@ export default async function CollectionsPage({ params }) {
   };
 
   const products = await getProducts();
-
+  
   const getPreviews = async () => {
     try {
-      const decoded = decodeURIComponent(params.furniture);
       const previews = await prisma.previews.findFirst({
         where: {
-          name: products.furnitureType
+          name: products[0].furnitureType
         },
       });
 
@@ -90,7 +90,6 @@ export default async function CollectionsPage({ params }) {
   };
   
   const preview = await getPreviews();
-
   return (
     <main>
       <Description
