@@ -7,20 +7,25 @@ import Link from "next/link";
 // Asset imports
 import MainImage from "@/assets/images/kursi-2-portrait.png";
 import KriyaLogo from "@/assets/images/kriya-logo.svg";
+import { useSession } from "next-auth/react";
 
 export default function LoginPopup() {
+  const session = useSession();
+
   // Component states
   const [show, setShow] = useState(false);
+  const [alreadyShown, setAlreadyShown] = useState(false)
   const [scale, setScale] = useState(0.85);
 
   // If scale === 1, the popup is already shown, dont show it again
   setTimeout(() => {
-    if (scale === 0.85) {
+    if (!session?.user?.email && scale === 0.85 && !alreadyShown) {
       setShow(true);
+      setAlreadyShown(true)
     }
   }, 1000 * 60 * 3);
   setTimeout(() => {
-    if (scale === 0.85) {
+    if (!session?.user?.email && scale === 0.85 && !alreadyShown) {
       setScale(1);
     }
   }, 1000 * 60 * 3 + 100);

@@ -36,13 +36,10 @@ export default function ContactPage() {
             </p>
           </li>
         </Link>
-        <button
-          className="group"
-          onClick={() => {
-            const el = document.getElementById("email-section");
-            el.scrollIntoView();
-          }}
-        >
+        <Link
+            href="https://mail.google.com/mail/u/0/?fs=1&to=kriyacompany@gmail.com&tf=cm"
+            target="_blank"
+          >
           <li className="flex gap-4 items-center -ml-1">
             <div className="w-[60px] h-[60px] relative shrink-0">
               <Image src={MailLogo} fill={true} alt="Mail Logo" />
@@ -51,7 +48,7 @@ export default function ContactPage() {
               Email
             </p>
           </li>
-        </button>
+        </Link>
         <Link href={contacts.facebook} target="_blank" className="group">
           <li className="flex gap-7 items-center -ml-0.5">
             <div className="w-[50px] h-[50px] relative shrink-0">

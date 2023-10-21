@@ -62,8 +62,9 @@ export default function Footer() {
               </div>
             </Link>
             <Link
-              href="/contact"
+              href="https://mail.google.com/mail/u/0/?fs=1&to=kriyacompany@gmail.com&tf=cm"
               className="w-[227px] rounded-[10px] bg-GRAY-200 hover:bg-GRAY-600 py-2 px-4 flex justify-between items-center mt-5"
+              target="_blank"
             >
               <p className="font-inter text-sm">Enter your email</p>
               <div className="w-[10px] h-[18px] relative">
@@ -161,8 +162,9 @@ export default function Footer() {
             </p>
 
             <Link
-              href="/contact"
+              href="https://mail.google.com/mail/u/0/?fs=1&to=kriyacompany@gmail.com&tf=cm"
               className="w-[227px] rounded-[10px] bg-GRAY-200 py-2 px-4 flex justify-between items-center mt-[18px] lg:mt-7"
+              target="_blank"
             >
               <p className="font-inter text-sm">Name</p>
               <div className="w-[10px] h-[18px] relative">

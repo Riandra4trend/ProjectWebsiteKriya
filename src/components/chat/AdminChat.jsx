@@ -132,7 +132,7 @@ export default function AdminChat() {
   };
 
   return (
-    <div className="bg-BLUE-400 w-full h-[611px] rounded-[10px] border-2 border-black">
+    <div className="bg-BLUE-400 w-full h-[611px] rounded-[10px] border-2 border-black overflow-hidden">
       <div className="flex items-center gap-3 px-8 mt-4">
         <div className="w-[40px] h-[43px] relative">
           <Image src={KriyaLogo} fill={true} alt="logo" />

@@ -19,7 +19,6 @@ import { useSession } from "next-auth/react";
 import UserChat from "./chat/UserChat";
 import AdminChat from "./chat/AdminChat";
 
-
 // TODO: Add auto scroll to bottom when new message is added
 export default function Sidebar() {
   const session = useSession();
@@ -63,16 +62,20 @@ export default function Sidebar() {
       />
 
       <div className="fixed right-0 bottom-20 z-[100] flex flex-col items-end gap-3">
-        <div
-          style={{ transform: chatOpen ? "translateX(0)" : "translateX(100%)" }}
-          className="absolute right-0 -bottom-10 w-[373px] h-[611px] z-[100] transition-all duration-500 rounded-l-[10px] pl-0.5 lg:bottom-0"
-        >
-          {session?.data?.user?.role === "USER" ? (
-            <UserChat/>
-          ) : (
-            <AdminChat />
-          )}
-        </div>
+        {session?.user?.email ? (
+          <div
+            style={{
+              transform: chatOpen ? "translateX(0)" : "translateX(100%)",
+            }}
+            className="absolute right-0 -bottom-10 w-[373px] h-[611px] z-[100] transition-all duration-500 rounded-l-[10px] pl-0.5 lg:bottom-0"
+          >
+            {session?.data?.user?.role === "USER" ? (
+              <UserChat />
+            ) : (
+              <AdminChat />
+            )}
+          </div>
+        ) : null}
 
         <ul
           style={{
@@ -81,12 +84,17 @@ export default function Sidebar() {
           className="fixed right-0 bottom-20 w-[196px] h-[254px] bg-BLUE-400 transition-all duration-500 px-8 py-5 z-[70] rounded-l-[10px] flex flex-col justify-between border-2 border-black"
           onMouseLeave={() => setContactOpen(false)}
         >
-          <Link href="/contact">
+          <Link
+            href="https://mail.google.com/mail/u/0/?fs=1&to=kriyacompany@gmail.com&tf=cm"
+            target="_blank"
+          >
             <li className="w-full flex items-center gap-4 group">
               <div className="w-[30px] h-[30px] relative">
                 <Image src={MailLogo} fill={true} alt="Mail Logo" />
               </div>
-              <p className="text-white font-inter group-hover:text-[#1877F2]">E-Mail</p>
+              <p className="text-white font-inter group-hover:text-[#1877F2]">
+                E-Mail
+              </p>
             </li>
           </Link>
           <Link href={contacts.whatsapp} target="_blank">
@@ -94,7 +102,9 @@ export default function Sidebar() {
               <div className="w-[30px] h-[30px] relative">
                 <Image src={WhatsappLogo} fill={true} alt="WhatsApp Logo" />
               </div>
-              <p className="text-white font-inter group-hover:text-[#25D366]">WhatsApp</p>
+              <p className="text-white font-inter group-hover:text-[#25D366]">
+                WhatsApp
+              </p>
             </li>
           </Link>
           <Link href={contacts.facebook} target="_blank">
@@ -102,7 +112,9 @@ export default function Sidebar() {
               <div className="w-[30px] h-[30px] relative">
                 <Image src={FacebookLogo} fill={true} alt="Facebook Logo" />
               </div>
-              <p className="text-white font-inter group-hover:text-[#1877F2]">Facebook</p>
+              <p className="text-white font-inter group-hover:text-[#1877F2]">
+                Facebook
+              </p>
             </li>
           </Link>
           <Link href={contacts.instagram} target="_blank">
@@ -110,7 +122,9 @@ export default function Sidebar() {
               <div className="w-[30px] h-[30px] relative">
                 <Image src={InstagramLogo} fill={true} alt="Mail Logo" />
               </div>
-              <p className="text-white font-inter group-hover:text-[#5851DB]">Instagram</p>
+              <p className="text-white font-inter group-hover:text-[#5851DB]">
+                Instagram
+              </p>
             </li>
           </Link>
         </ul>
@@ -124,14 +138,16 @@ export default function Sidebar() {
           </p>
         </button>
 
-        <button
-          onClick={() => setChatOpen(true)}
-          className="w-10 h-10 bg-BLUE-400 flex items-center justify-center rounded-l-[10px]  border-2 border-black"
-        >
-          <div className="w-8 h-8 relative ml-3 mb-1.5">
-            <Image src={MessageIcon} fill={true} alt="Message Icon" />
-          </div>
-        </button>
+        {session?.user?.email ? (
+          <button
+            onClick={() => setChatOpen(true)}
+            className="w-10 h-10 bg-BLUE-400 flex items-center justify-center rounded-l-[10px]  border-2 border-black"
+          >
+            <div className="w-8 h-8 relative ml-3 mb-1.5">
+              <Image src={MessageIcon} fill={true} alt="Message Icon" />
+            </div>
+          </button>
+        ) : null}
       </div>
     </>
   );
