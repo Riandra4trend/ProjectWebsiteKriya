@@ -99,7 +99,7 @@ export default async function CollectionsPage({ params }) {
         collectionDescription={preview.detail}
       />
 
-      <ProductsSection products={[...products, ...products.reverse()]} />
+      <ProductsSection products={[...products]} />
 
       <Slideshow />
     </main>
