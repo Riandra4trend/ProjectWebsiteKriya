@@ -9,7 +9,7 @@ export const POST = async (request) => {
     if (!fullName || !email || !phone || !fax || !password || !companyName || !abn) {
         return new NextResponse('Please fill out all required fields', {
             status: 400,
-          });
+        });
     }
 
     // change fax from string to number
@@ -23,7 +23,9 @@ export const POST = async (request) => {
     })
 
     if (user) {
-        throw new Error('Email already exists');
+        return new NextResponse('Email already registered!', {
+            status: 400,
+        });
     }
 
     try {

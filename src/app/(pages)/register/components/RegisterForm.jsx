@@ -31,7 +31,7 @@ export default function RegisterForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!fullName || !email || !phone || !fax || !password || !companyName || !abn) return toast.error('Please fill out all the field')
+    // if (!fullName || !email || !phone || !fax || !password || !companyName || !abn) return toast.error('Please fill out all the field')
     
     if (!agreement) return toast.error('Please agree to the terms and conditions!')
     
@@ -44,9 +44,9 @@ export default function RegisterForm() {
       companyName,
       abn,})
     .then(() => toast.success('User has been registered!') && router.push('/login'))
-    .catch(() => 
+    .catch((error) => 
     {
-      toast.error('Something went wrong!')
+      toast.error(error.response.data)
     })
   }
 
