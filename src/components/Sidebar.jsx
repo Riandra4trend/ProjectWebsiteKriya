@@ -21,7 +21,7 @@ import AdminChat from "./chat/AdminChat";
 
 // TODO: Add auto scroll to bottom when new message is added
 export default function Sidebar() {
-  const session = useSession();
+  const { data: session } = useSession();
   const router = useRouter();
 
   const initData = [
