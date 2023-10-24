@@ -148,7 +148,7 @@ export default function AdminChat() {
           }}
           className="w-full px-5 shrink-0 transition-all duration-500"
         >
-          <ul className="flex flex-col gap-2.5 mt-6 overflow-hidden">
+          <ul className="flex flex-col gap-2.5 mt-6 overflow-scroll">
             {bubbleList?.map((item, idx) => (
               <button
                 key={idx}
