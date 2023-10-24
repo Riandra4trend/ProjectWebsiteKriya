@@ -30,8 +30,6 @@ export default function RegisterForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // if (!fullName || !email || !phone || !fax || !password || !companyName || !abn) return toast.error('Please fill out all the field')
     
     if (!agreement) return toast.error('Please agree to the terms and conditions!')
     
