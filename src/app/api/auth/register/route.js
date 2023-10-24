@@ -6,6 +6,12 @@ import axios from 'axios';
 export const POST = async (request) => {
     const {fullName, email, phone, fax, password, companyName, abn} = await request.json();
 
+    if (!fullName || !email || !phone || !fax || !password || !companyName || !abn) {
+        return new NextResponse('Please fill out all required fields', {
+            status: 400,
+          });
+    }
+
     // change fax from string to number
     const faxNumber = parseInt(fax);
     const abnNumber = parseInt(abn);
@@ -35,13 +41,11 @@ export const POST = async (request) => {
                 role: 'USER'
             }
         });
-        console.log(newUser)
         const admin = await prisma.users.findMany({
             where: {
                 role: 'ADMIN'
             }
         });
-        console.log(admin);
 
         const newConversation = await prisma.conversation.create({
             data: {
@@ -52,7 +56,6 @@ export const POST = async (request) => {
                 ],  
             }
         })
-        console.log(newConversation);
         const updatedUser = await prisma.users.update({
             where: {
               id: newUser.id, // ID pengguna yang baru dibuat
@@ -63,14 +66,10 @@ export const POST = async (request) => {
               },
             },
           });
-        console.log(updatedUser);
         return new NextResponse(JSON.stringify(updatedUser), {
             status: 201,
         });
     } catch (error) {
-        console.log(error)
-        return new NextResponse(error.message, {
-            status: 500,
-        });
+        return new NextResponse(error.message);
     }
 }
