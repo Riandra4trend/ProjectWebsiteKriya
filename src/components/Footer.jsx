@@ -188,7 +188,10 @@ export default function Footer() {
 
       <div className="px-[30px] mt-1.5 flex justify-between flex-col items-start lg:px-14 lg:flex-row lg:items-center">
         <ul className="flex items-center gap-4">
-          <Link href="/contact">
+          <Link
+            href="https://mail.google.com/mail/u/0/?fs=1&to=kriyacompany@gmail.com&tf=cm"
+            target="_blank"
+          >
             <Image src={MailLogo} width={30} height={30} alt="mail" />
           </Link>
           <Link href={contacts.facebook} target="_blank">
