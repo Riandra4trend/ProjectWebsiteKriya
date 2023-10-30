@@ -88,7 +88,6 @@ export default function ProductsSection({ products }) {
         <button
           className="rounded-full bg-[#C9C9C9] hover:bg-opacity-50 py-2 pl-[7px] pr-[9px]"
           onClick={() => {
-            console.log(products.slice(0 * currPage, 12 * currPage));
             if (currPage > 1) {
               setCurrPage(currPage - 1);
             }

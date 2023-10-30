@@ -43,7 +43,7 @@ export default function NewArrivalsSection({ products }) {
               {product.name}
             </h5>
             <p className="font-inter text-sm mt-2 w-full text-center">
-              {product.price ? `${product.price}` : ''}
+              {product.price ? `$${product.price}` : ""}
             </p>
           </li>
         ))}
@@ -84,7 +84,7 @@ export default function NewArrivalsSection({ products }) {
               {product.name}
             </h5>
             <p className="font-inter text-sm mt-2 w-full text-center">
-              ${product.price}
+              {product.price ? `$${product.price}` : ""}
             </p>
           </li>
         ))}
@@ -125,7 +125,7 @@ export default function NewArrivalsSection({ products }) {
               {product.name}
             </h5>
             <p className="font-inter text-sm mt-2 w-full text-center">
-              ${product.price}
+              {product.price ? `$${product.price}` : ""}
             </p>
           </li>
         ))}
@@ -166,7 +166,7 @@ export default function NewArrivalsSection({ products }) {
               {product.name}
             </h5>
             <p className="font-inter text-sm mt-2 w-full text-center">
-              ${product.price}
+              {product.price ? `$${product.price}` : ""}
             </p>
           </li>
         ))}

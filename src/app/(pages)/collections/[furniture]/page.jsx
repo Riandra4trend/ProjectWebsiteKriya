@@ -36,6 +36,7 @@ export default async function CollectionsPage({ params }) {
             name: true,
             price: true,
             image: true,
+            furnitureType: true,
             dimension: true,
           },
         });

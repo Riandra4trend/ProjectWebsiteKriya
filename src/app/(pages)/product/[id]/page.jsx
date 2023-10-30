@@ -41,7 +41,6 @@ export default async function ProductPage({ params }) {
     }
   };
   const product = await getProduct();
-  console.log(product);
   return (
     <main>
       <section
