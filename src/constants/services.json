@@ -2,31 +2,37 @@
   {
     "title": "Quality Control",
     "description": "At Kriya, quality is our top priority. In addition to pricing, we also provide Quality Control (QC) services once the goods have been manufactured by the supplier. This is to ensure that the quality of the products remains consistently high for the buyer. It's worth noting that QC is an optional service, and the associated costs are determined based on the pre-agreed order quantity.",
-    "link": "/services/quality-control"
+    "link": "/services/quality-control",
+    "image": "/images/services/QC.jpg"
   },
   {
     "title": "Own Design",
     "description": "At Kriya, we take pride in giving you the freedom to determine your own design. We believe that every customer has a unique vision for their space. Therefore, we are delighted to assist in bringing your dream design to life.",
-    "link": "/services/own-design"
+    "link": "/services/own-design",
+    "image": "/images/services/desain.svg"
   },
   {
     "title": "Shipping",
     "description": "At Kriya, we are pleased to handle all shipping matters for you. We understand that the shipping process can be complex and time-consuming. Therefore, we aim to provide convenience to our customers by offering comprehensive shipping services. It's important to note that these services are optional, as some buyers may already have their own forwarders handling shipping arrangements. However, not all buyers, particularly those in the retail sector, have established shipping agents.",
-    "link": "/services/shipping"
+    "link": "/services/shipping",
+    "image": "/images/services/Shipping.jpg"
   },
   {
     "title": "Prototyping",
     "description": "At Kriya, we take pride in providing a specialized product prototyping service to our customers. We understand the importance of ensuring that the product design aligns with our customers' desires and needs before moving into mass production. Therefore, we are delighted to offer you the opportunity to have a prototype of the product, allowing you to see, feel, and evaluate it firsthand before large-scale production.",
-    "link": "/services/prototyping"
+    "link": "/services/prototyping",
+    "image": "/images/services/Prototyping.svg"
   },
   {
     "title": "Best Pricing",
     "description": "Due to our extensive network of suppliers, when we receive a custom order, we have the capability to solicit quotations from several suppliers. This greatly benefits the buyer by enabling us to obtain the best prices efficiently and swiftly. Furthermore, we act as intermediaries in the communication between the buyer and the supplier, thereby mitigating the risk of miscommunication or errors during the manufacturing process.",
-    "link": "/services/best-pricing"
+    "link": "/services/best-pricing",
+    "image": "/images/services/bestPricing.jpg"
   },
   {
     "title": "Certification",
     "description": "As a dedicated artisanal company, we proudly hold certifications for the products we offer. The superior quality of our products has been recognized through the certifications we have obtained, affirming our commitment to the highest standards in design and production. With a focus on excellence, we ensure that each product we create not only delivers visual appeal but also guarantees exceptional quality and elevated aesthetic value for our customers.",
-    "link": "/certificates"
+    "link": "/certificates",
+    "image": "/images/services/certificate.png"
   }
 ]

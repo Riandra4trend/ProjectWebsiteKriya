@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Asset imports
-import HeaderBackground from "@/assets/images/landing/header-bg.png";
+import HeaderBackground from "@/assets/images/landing/header-bg.svg";
 import CoinIcon from "@/assets/icons/landing/coin.svg";
 import DoorLockIcon from "@/assets/icons/landing/door-lock.svg";
 import ToolsIcon from "@/assets/icons/landing/tools.svg";
 import TruckIcon from "@/assets/icons/landing/truck.svg";
+import logo from "@/assets/icons/landing/logo.png";
 
 export default function HeaderSection() {
   return (
@@ -19,59 +20,26 @@ export default function HeaderSection() {
           alt="header background"
         />
       </div>
-
-      <div>
-        <div className="relative">
-          <h1 className="font-prata font-bold tracking-[1px] text-white text-4xl drop-shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
-            Welcome
-          </h1>
-          <h1 className="font-prata font-bold tracking-[1px] absolute top-1 left-[1px] text-4xl -z-10 hidden lg:block">
-            Welcome
-          </h1>
+      
+      <div className="ml-[150px] pt-[100px]">
+        <div className="pt-[300px]">
+        <div className="flex flex-col">
+        <div className="relative flex flex-row">
+          <Image src={logo} alt="logo" width={200} height={200}/>
+          <h1 className="text-white text-8xl font-OpenSauce font-bold -ml-[50px]">Kriya</h1>
         </div>
-
-        <div className="relative mt-6 lg:mt-4">
-          <p className="text-white font-inter">
-            Preserving heritage, only serve the best.
-          </p>
-          {/* <p className="absolute top-1 left-[1px] -z-10 font-inter hidden lg:block">
-            Preserving heritage, only serve the best.
-          </p> */}
-        </div>
-
         <Link
           href="/collections/hanging%20lamps"
-          className="mt-7 bg-black hover:bg-[#333] rounded-[10px] px-5 py-3 hidden w-fit md:block lg:mt-6"
-        >
-          <p className="text-white font-inter text-sm">Shop Now</p>
+          className="mt-7 ml-14 bg-gradient-to-r p-1 from-[#acafb6] to-[#34434b]  hover:bg-black items-center justify-center w-[330px] h-[70px] hidden md:flex lg:mt-6"
+          >
+            <div className="w-full h-full flex items-center justify-center bg-[#8A97A0] p-3 hover:bg-black">
+          <p className="text-white font-inter text-4xl">Shop Now</p>
+          </div>
         </Link>
-
-        <div className="mt-4 rounded-[20px] bg-[rgba(0,0,0,0.35)] p-4 w-full md:text-justify md:mt-[105px] md:py-6 md:px-7 lg:w-[68.8vw] lg:mt-11">
-          <p className="text-white font-inconsolata text-xl font-light backdrop-blur-[2px] hidden md:block lg:text-2xl">
-            Welcome to Kriya, the epitome of inspiration for the exquisite
-            beauty of Indonesia&apos;s rich local culture. Immerse yourself in
-            our awe-inspiring collection of meticulously crafted furniture,
-            where the artistry of kriya seamlessly intertwines with contemporary
-            elegance. Experience the transformative power of our exquisite
-            pieces that not only adorn but elevate your living spaces, while
-            simultaneously championing the talented local artisans who bring
-            them to life.
-          </p>
-          <p className="text-white font-inconsolata text-2xl font-light backdrop-blur-[2px] md:hidden">
-            Welcome to Kriya, the epitome of inspiration for the exquisite
-            beauty of Indonesia&apos;s rich local culture.
-          </p>
+      </div>
         </div>
-
-        <Link
-          href="/"
-          className="mt-4 bg-black rounded-[10px] block px-5 py-3 w-fit md:hidden"
-        >
-          <p className="text-white font-inter text-sm">Shop Now</p>
-        </Link>
-
-        <div className="w-full hidden justify-center lg:flex">
-          <div className="flex mt-[85px] w-[71.3vw] min-w-[880px]">
+        <div className="w-full hidden justify-center  lg:flex">
+          <div className="flex mt-[100px] w-[71.3vw] min-w-[880px]">
             <Link className="block flex-auto" href="/services/quality-control">
               <div className="w-full h-full flex flex-col items-center pt-3 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
                 <div className="absolute w-full h-full bg-white top-0 opacity-0 group-hover:opacity-20" />
