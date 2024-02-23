@@ -22,11 +22,8 @@ const getConversations = async () => {
                 messages: true
             }
         })
-        console.log(conversation)
-        console.log("kosong")
         return conversation;
     } catch (error) {
-        console.log("kosong error")
         return [];
     }
 }

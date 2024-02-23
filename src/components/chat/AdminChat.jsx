@@ -31,7 +31,6 @@ export default function AdminChat() {
       const res = await axios.get("http://localhost:3000/api/conversation");
       setChatId(res.data[0].id);
       setBubbleList(res.data);
-      console.log(res.data)
     } catch (error) {
       console.log(error);
     }
@@ -103,7 +102,6 @@ export default function AdminChat() {
         }
       })
       sortBubbleListByLastMessage(bubbleList);
-      console.log(bubbleList)
       setBubbleList([...bubbleList]);
     }
     )
