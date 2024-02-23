@@ -1,0 +1,50 @@
+[
+  {
+    "imageURL": "/images/certificates/ce_switch_cert.jpg",
+    "title": "CE Switch"
+  },
+  {
+    "imageURL": "/images/certificates/saa_cable_cert.jpg",
+    "title": "SAA Cable"
+  },
+  {
+    "imageURL": "/images/certificates/saa_lamp_holder_cert.jpg",
+    "title": "SAA Lamp Holder"
+  },
+  {
+    "imageURL": "/images/certificates/saa_plug_cert.jpg",
+    "title": "SAA Plug"
+  },
+  {
+    "imageURL": "/images/certificates/saa_switch_cert.jpg",
+    "title": "SAA Switch"
+  },
+  {
+    "imageURL": "/images/certificates/ul_cable_cert.jpg",
+    "title": "UL Cable"
+  },
+  {
+    "imageURL": "/images/certificates/ul_lamp_holder_cert.jpg",
+    "title": "UL Lamp Holder"
+  },
+  {
+    "imageURL": "/images/certificates/ul_plug_cert.jpg",
+    "title": "UL Plug"
+  },
+  {
+    "imageURL": "/images/certificates/ul_switch_cert.jpg",
+    "title": "UL Switch"
+  },
+  {
+    "imageURL": "/images/certificates/vde_cable_cert.jpg",
+    "title": "VDE Cable"
+  },
+  {
+    "imageURL": "/images/certificates/vde_lamp_holder_cert.jpg",
+    "title": "VDE Lamp Holder"
+  },
+  {
+    "imageURL": "/images/certificates/vde_plug_cert.jpg",
+    "title": "VDE Plug"
+  }
+]
