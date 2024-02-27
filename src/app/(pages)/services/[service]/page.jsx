@@ -20,7 +20,7 @@ export default function EachServicePage({ params }) {
         {service.title}
       </h1>
       <div className="flex flex-col gap-7 mt-[70px] lg:flex-row">
-        <div className="w-full h-auto aspect-[480/320] bg-purple-300 shrink-0 lg:w-[480px]"></div>
+      <div className="w-full h-auto aspect-[480/320] shrink-0 lg:w-[480px]" style={{ backgroundImage: `url(${service.image})`, backgroundSize: 'cover' }}></div>
         <div>
           <h3 className="text-lg font-medium mt-4 text-center lg:text-left">
             {service.title}
