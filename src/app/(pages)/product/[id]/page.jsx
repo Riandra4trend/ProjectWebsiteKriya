@@ -5,6 +5,8 @@ import ProductInfo from "../components/ProductInfo";
 import getSession from "@/app/actions/getSession";
 import clsx from "clsx";
 
+import { prisma } from "@/lib/prisma";
+
 export default async function ProductPage({ params }) {
   const session = await getSession();
   const getProduct = async () => {
