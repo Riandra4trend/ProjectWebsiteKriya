@@ -28,7 +28,8 @@ export default function AdminChat() {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/conversation");
+      const res = await axios.get("/api/conversation");
+      console.log(res.data)
       setChatId(res.data[0].id);
       setBubbleList(res.data);
     } catch (error) {
@@ -122,7 +123,7 @@ export default function AdminChat() {
   // Handle 'enter' key
   const handleEnter = () => {
     if (currMessage === "") return;
-    axios.post("http://localhost:3000/api/messages", {
+    axios.post("/api/messages", {
         message: currMessage,
         conversationId: chatId,
         type: "ANSWER",
