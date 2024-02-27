@@ -20,7 +20,7 @@ export default function UserChat() {
 
   useEffect( () => {
     const fetchData = async () => {
-      const res = await axios.get("/api/conversation");
+      const res = await axios.get("http://localhost:3000/api/conversation");
       const data = res.data[0];
       setChatList(data.messages.map((item) => {
         return {
@@ -68,7 +68,7 @@ export default function UserChat() {
 
   const handleEnter = () => {
     if (currMessage === "") return;
-    axios.post("/api/messages", {
+    axios.post("http://localhost:3000/api/messages", {
         message : currMessage,
         conversationId: chatId,
         type: "QUESTION",
