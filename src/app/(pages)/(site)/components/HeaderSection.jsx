@@ -22,15 +22,15 @@ export default function HeaderSection() {
       </div>
       
       <div className="md:pt-[100px]">
-        <div className="pt-[150px] md:pt-[300px] md:ml-[150px]">
-        <div className="flex flex-col">
+        <div className="pt-[150px] md:pt-[300px] md:ml-[120px]">
+        <div className="flex flex-col md:-mt-10">
         <div className="relative flex -ml-5 flex-row gap-3 md:ml-0">
           <Image src={logo} alt="logo" className="w-[150px] h-[80px] md:w-[200px] md:h-[110px]"/>
           <h1 className="text-white text-7xl md:text-8xl font-OpenSauce font-bold -ml-[50px]">Kriya</h1>
         </div>
         <Link
           href="/collections/hanging%20lamps"
-          className="mt-7 ml-4 md:ml-14 w-[150px] h-[40px] bg-gradient-to-r p-1 from-[#acafb6] to-[#34434b]  hover:bg-black items-center justify-center md:w-[330px] md:h-[70px] md:flex lg:mt-6"
+          className="mt-4 md:mt-7 ml-4 md:ml-14 w-[150px] h-[40px] bg-gradient-to-r p-1 from-[#acafb6] to-[#34434b]  hover:bg-black items-center justify-center md:w-[330px] md:h-[70px] md:flex lg:mt-6"
           >
             <div className="w-full h-full flex items-center justify-center bg-[#8A97A0] p-3 hover:bg-black">
               <p className="text-white font-inter text-2xl">Shop Now</p>
@@ -38,7 +38,7 @@ export default function HeaderSection() {
         </Link>
       </div>
       </div>
-        <div className="w-full hidden justify-center items-center  lg:flex">
+        <div className="w-full hidden mt-7 justify-center items-center  lg:flex">
           <div className="flex mt-[100px] w-[71.3vw] min-w-[880px]">
             <Link className="block flex-auto" href="/services/quality-control">
               <div className="w-full h-full flex flex-col items-center pt-3 bg-[#8F8F8F] bg-opacity-50 group relative px-4 pb-6">
@@ -68,8 +68,7 @@ export default function HeaderSection() {
                   Desain Your Own Furniture
                 </h3>
                 <p className="mt-3.5 text-white text-sm text-center font-inter">
-                  Quality Control (QC) plays a vital role in ensuring that
-                  products or services meet the desired standards.
+                  we take pride in giving you the freedom to determine your own design. We believe that every customer has a unique vision for their space.
                 </p>
               </div>
             </Link>
@@ -85,8 +84,7 @@ export default function HeaderSection() {
                   Payments & Shipping
                 </h3>
                 <p className="mt-4 text-white text-sm text-center font-inter">
-                  Quality Control (QC) plays a vital role in ensuring that
-                  products or services meet the desired standards.
+                We are ready to provide the best shipping services for you if you don't have your own shipping options.
                 </p>
               </div>
             </Link>
@@ -102,8 +100,7 @@ export default function HeaderSection() {
                   Best Pricing
                 </h3>
                 <p className="mt-2 text-white text-sm text-center font-inter">
-                  Quality Control (QC) plays a vital role in ensuring that
-                  products or services meet the desired standards.
+                Due to our extensive network of suppliers, when we receive a custom order, we have the capability to solicit quotations from several suppliers.
                 </p>
               </div>
             </Link>
