@@ -84,7 +84,7 @@ export default function HeaderSection() {
                   Payments & Shipping
                 </h3>
                 <p className="mt-4 text-white text-sm text-center font-inter">
-                We are ready to provide the best shipping services for you if you don't have your own shipping options.
+                We are ready to provide the best shipping services for you if you dont have your own shipping options.
                 </p>
               </div>
             </Link>
