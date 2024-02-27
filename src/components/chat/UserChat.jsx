@@ -68,7 +68,7 @@ export default function UserChat() {
 
   const handleEnter = () => {
     if (currMessage === "") return;
-    axios.post("http://localhost:3000/api/messages", {
+    axios.post("/api/messages", {
         message : currMessage,
         conversationId: chatId,
         type: "QUESTION",
