@@ -28,7 +28,7 @@ export default function AdminChat() {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/conversation");
+      const res = await axios.get("/api/conversation");
       setChatId(res.data[0].id);
       setBubbleList(res.data);
     } catch (error) {

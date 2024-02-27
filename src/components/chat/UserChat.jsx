@@ -20,7 +20,7 @@ export default function UserChat() {
 
   useEffect( () => {
     const fetchData = async () => {
-      const res = await axios.get("http://localhost:3000/api/conversation");
+      const res = await axios.get("/api/conversation");
       const data = res.data[0];
       setChatList(data.messages.map((item) => {
         return {
