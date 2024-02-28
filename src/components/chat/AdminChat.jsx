@@ -147,11 +147,11 @@ export default function AdminChat() {
           }}
           className="w-full px-5 shrink-0 transition-all duration-500"
         >
-          <ul className="flex flex-col gap-2.5 mt-6 overflow-scroll">
+          <ul className="h-[500px] flex flex-col gap-2.5 mt-6 overflow-y-auto">
             {bubbleList?.map((item, idx) => (
               <button
                 key={idx}
-                className="w-full h-[92px] text-left bg-white rounded-[10px] flex items-center gap-6 px-5"
+                className="w-full h-[92px] text-left bg-white rounded-[10px] flex flex-none items-center gap-6 px-5"
                 onClick={() => handleShowMessage(idx)}
               >
                 <div className="bg-GRAY-200 rounded-full flex items-center justify-center w-[50px] h-[50px]">
